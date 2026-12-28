@@ -18,8 +18,7 @@ export class Env {
   listeners: Record<string, (value: any) => Promise<void>> = {};
   commands: Array<[string, any]> = [];
   appSettings: Record<string, any> = {};
-  timers: Array<{ run: () => void, ms: number }> = [];
-  intervals: Array<() => void> = [];
+  timers: Array<{ run: () => void, ms: number, at: number }> = [];
   logged: string[] = [];
   client: any = {
     command: async (_id: string, command: string, body?: unknown) => {
@@ -50,11 +49,13 @@ export class Env {
         this.appSettings[key] = value;
       },
     },
-    setTimeout: (run: () => void, ms: number) => this.timers.push({ run, ms }),
-    clearTimeout: () => undefined,
-    setInterval: (run: () => void) => this.intervals.push(run),
-    clearInterval: (id: number) => {
-      this.intervals.splice(id - 1, 1);
+    setTimeout: (run: () => void, ms: number) => {
+      const timer = { run, ms, at: Date.now() + ms };
+      this.timers.push(timer);
+      return timer;
+    },
+    clearTimeout: (timer: object) => {
+      this.timers = this.timers.filter((other) => other !== timer);
     },
     flow: {
       getDeviceTriggerCard: (id: string) => ({

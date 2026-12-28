@@ -17,10 +17,9 @@ const DETAILS_MS = 10 * 60_000;
 /** After the limits are changed here, wait this long for the cloud to show them. */
 const LIMITS_HOLD_MS = 90 * 60_000;
 
-/** Minutes between requests for a new report; without them the device reports every hour. */
+/** Minutes between requests for a new report, counted from the full hour; without them the device reports every hour. */
 const REPORT_MINUTES = 5;
-/** The timer that asks runs every minute, so allow for half of that. */
-const REPORT_SLACK_MS = 30_000;
+const MINUTE_MS = 60_000;
 /** Ask a valve that has not confirmed: when it should have moved, and when it certainly should have. */
 const VALVE_ASK_MS = [30_000, 75_000];
 /** The answer to a request takes about 3 seconds. */
@@ -39,7 +38,7 @@ export class QuandifyDevice extends Homey.Device {
   private limitsHeldUntil = 0;
   /** Limits changed here that the cloud may not show yet. */
   private limitsHeld: Settings = {};
-  private askedAt = 0;
+  private checkedAt = Date.now();
   private reportTimer: NodeJS.Timeout | null = null;
 
   get cloudId(): string {
@@ -60,12 +59,12 @@ export class QuandifyDevice extends Homey.Device {
     listen('button.pressure_test', () => this.send('perform-pressure-test'));
     this.quandify.watch(this);
     // Only tried on the CubicSecure. The CubicDetector runs on a battery.
-    if (this.kind === 'secure') this.reportTimer = this.homey.setInterval(() => this.keepFresh(), 60_000);
+    if (this.kind === 'secure') this.nextCheck();
   }
 
   async onUninit() {
     this.quandify.unwatch(this);
-    if (this.reportTimer) this.homey.clearInterval(this.reportTimer);
+    if (this.reportTimer) this.homey.clearTimeout(this.reportTimer);
   }
 
   async onDeleted() {
@@ -102,19 +101,29 @@ export class QuandifyDevice extends Homey.Device {
     }
   }
 
+  /** Look at every full minute whether it is time to ask, so a new interval is used without a restart. */
+  private nextCheck(): void {
+    this.reportTimer = this.homey.setTimeout(() => {
+      this.keepFresh();
+      this.nextCheck();
+    }, MINUTE_MS - (Date.now() % MINUTE_MS));
+  }
+
+  /** Ask at 00, 05, 10 and so on by the clock, for an interval of 5 minutes. */
   private keepFresh(): void {
+    const now = Date.now();
+    const since = this.checkedAt;
+    this.checkedAt = now;
     const chosen = this.getSetting('report_interval');
     if (chosen === 'off') return;
-    const interval = (Number(chosen) || REPORT_MINUTES) * 60_000;
-    const latest = Math.max(this.askedAt, (this.cloud?.last_status ?? 0) * 1000);
-    if (Date.now() - latest >= interval - REPORT_SLACK_MS) this.askReport();
+    const interval = (Number(chosen) || REPORT_MINUTES) * MINUTE_MS;
+    if (now - (now % interval) > since) this.askReport();
   }
 
   /** Ask the device for a new report. Nobody is waiting for it, so a failure only goes to the log. */
   private askReport(): void {
     const { client } = this.quandify;
     if (!client || !this.cloud || this.outage !== null) return;
-    this.askedAt = Date.now();
     client.command(this.cloudId, 'send-status-report')
       .then(() => this.quandify.pollSoon(ANSWER_MS))
       .catch((error: unknown) => this.error('Asking for a report failed:', error instanceof Error ? error.message : error));

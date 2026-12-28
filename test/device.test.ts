@@ -267,84 +267,107 @@ test('without a new report a command is never confirmed', async (t) => {
 });
 
 const STATUS = ['send-status-report', undefined];
-/** Let the minute timer of the device run for this many minutes. */
-async function minutes(t: any, count: number): Promise<void> {
-  for (let i = 0; i < count; i += 1) {
-    t.mock.timers.tick(60_000);
-    env.intervals.forEach((run) => run());
+const MINUTE = 60_000;
+const START = Date.UTC(2026, 11, 28, 20, 47, 46); // 21:47:46 in Denmark
+const clock = () => new Date().toISOString().slice(11, 19);
+
+/** Begin a test at a known time of day, with every request noted with the time it was sent. */
+async function atStart(t: any): Promise<string[]> {
+  t.mock.timers.enable({ apis: ['Date'], now: START });
+  env = new Env();
+  env.capabilities = ['quandify_valve'];
+  env.manifest.capabilities = ['quandify_valve'];
+  device = await create();
+  const asked: string[] = [];
+  env.client.command = async (_id: string, command: string) => {
+    env.commands.push([command, undefined]);
+    if (command === STATUS[0]) asked.push(clock());
+  };
+  return asked;
+}
+
+/** Let the time pass, and run the timers that are due on the way. */
+async function pass(t: any, ms: number): Promise<void> {
+  const end = Date.now() + ms;
+  for (;;) {
+    const [next] = env.timers.filter(({ at }) => at <= end).sort((a, b) => a.at - b.at);
+    if (!next) break;
+    env.timers = env.timers.filter((timer) => timer !== next);
+    t.mock.timers.tick(next.at - Date.now());
+    next.run();
     // eslint-disable-next-line no-await-in-loop
     await new Promise((resolve) => setImmediate(resolve));
   }
+  t.mock.timers.tick(end - Date.now());
 }
 
-test('asks for a new report every 5 minutes, also when nothing was chosen in the settings', async (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+test('asks for a new report at 00, 05, 10 and so on, also when nothing was chosen in the settings', async (t) => {
+  const asked = await atStart(t);
   await device.onCloud(secure({ last_status: now() }));
-  await minutes(t, 4);
-  assert.deepEqual(env.commands, []);
-  await minutes(t, 1);
-  assert.deepEqual(env.commands, [STATUS]);
-  await device.onCloud(secure({ last_status: now() + 3 }));
-  await minutes(t, 5);
-  assert.deepEqual(env.commands, [STATUS, STATUS]);
+  await pass(t, 14 * MINUTE);
+  assert.deepEqual(asked, ['20:50:00', '20:55:00', '21:00:00']);
 });
 
 test('a device that does not answer is asked no more often than that', async (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  await atStart(t);
   env.client.command = async (_id: string, command: string) => {
     env.commands.push([command, undefined]);
     throw new Error('429');
   };
   await device.onCloud(secure()); // an old report
-  await minutes(t, 10);
+  await pass(t, 10 * MINUTE);
   assert.equal(env.commands.length, 2);
   assert.equal(env.warning, '');
 });
 
-test('the interval can be longer, or off', async (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+test('the interval can be longer, or off, and is used without a restart', async (t) => {
+  const asked = await atStart(t);
   env.settings.report_interval = '15';
   await device.onCloud(secure({ last_status: now() }));
-  await minutes(t, 14);
-  assert.deepEqual(env.commands, []);
-  await minutes(t, 1);
-  assert.deepEqual(env.commands, [STATUS]);
+  await pass(t, 30 * MINUTE); // 21:17:46
+  assert.deepEqual(asked, ['21:00:00', '21:15:00']);
+  env.settings.report_interval = '30';
+  await pass(t, 20 * MINUTE); // 21:37:46
+  assert.deepEqual(asked.slice(2), ['21:30:00']);
   env.settings.report_interval = 'off';
-  await minutes(t, 120);
-  assert.deepEqual(env.commands, [STATUS]);
+  await pass(t, 120 * MINUTE);
+  assert.equal(asked.length, 3);
+  env.settings.report_interval = '5'; // 23:37:46
+  await pass(t, 5 * MINUTE);
+  assert.deepEqual(asked.slice(3), ['23:40:00']);
 });
 
 test('no report is asked for without data, while offline, or after the device is gone', async (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
-  await minutes(t, 6);
+  const asked = await atStart(t);
+  await pass(t, 6 * MINUTE);
   await device.onCloud(secure({ is_offline: true }));
-  await minutes(t, 6);
-  assert.deepEqual(env.commands, []);
+  await pass(t, 6 * MINUTE);
+  assert.deepEqual(asked, []);
   await device.onUninit();
-  assert.equal(env.intervals.length, 0);
+  assert.equal(env.timers.length, 0);
 });
 
 test('a valve that has not confirmed is asked, and one that did not move is found out soon', async (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const asked = await atStart(t);
+  env.settings.report_interval = 'off';
   await device.onCloud(secure({ last_status: now() }));
   await device.setValve(false);
-  const [first, second] = env.timers;
-  t.mock.timers.tick(first.ms);
-  first.run();
-  assert.deepEqual(env.commands, [['close-valve', undefined], STATUS]);
-  await device.onCloud(secure({ last_status: now() + 3 })); // still moving
+  await pass(t, 31_000);
+  assert.equal(asked.length, 1);
+  await device.onCloud(secure({ last_status: now() })); // still moving
   assert.equal(env.warning, 'valve.waiting');
-  t.mock.timers.tick(second.ms - first.ms);
-  second.run();
-  assert.equal(env.commands.length, 3);
-  await device.onCloud(secure({ last_status: now() + 3 }));
+  await pass(t, 47_000);
+  assert.equal(asked.length, 2);
+  await device.onCloud(secure({ last_status: now() }));
   assert.deepEqual(triggers(), ['valve_failed']);
 });
 
-test('a confirmed valve is not asked again', async () => {
+test('a confirmed valve is not asked again', async (t) => {
+  const asked = await atStart(t);
+  env.settings.report_interval = 'off';
   await device.onCloud(secure());
   await device.setValve(false);
   await device.onCloud(secure({ last_status: now() + 5 }, { valve_state: 'closed' }));
-  env.timers.forEach(({ run }) => run());
-  assert.deepEqual(env.commands, [['close-valve', undefined]]);
+  await pass(t, 2 * MINUTE);
+  assert.deepEqual(asked, []);
 });

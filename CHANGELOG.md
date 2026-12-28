@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.3] - 2026-12-28
+
+### Changed
+- The CubicSecure is asked at whole times by the clock: 00, 05, 10 and so on
+
 ## [0.1.2] - 2026-12-28
 
 ### Added

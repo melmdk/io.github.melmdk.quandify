@@ -17,7 +17,7 @@ API documentation and Quandify's public code. If a value is missing, the app log
 ## Good to know
 
 - The devices report at once when they find a leak, and otherwise about once an hour (the CubicDetector once a day).
-  The app asks a CubicSecure for a new report every 5 minutes; change this or turn it off in the device settings.
+  The app asks a CubicSecure for a new report every 5 minutes, at 00, 05, 10 and so on; change this or turn it off in the device settings.
 - The app needs the internet and your Quandify login. The devices have no local control.
 - **The valve:** Homey shows the new position at once and a notice until the valve itself confirms it. If it does not,
   the position goes back and "The valve did not react" starts. The app never opens or closes the valve by itself.
