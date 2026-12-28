@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "The water was closed",
+    "da": "Vandet blev lukket"
+  },
+  "hint": {
+    "en": "When the valve reports that it is closed, no matter who closed it. Also when it closes by itself after a leak.",
+    "da": "Når ventilen melder, at den er lukket, uanset hvem der lukkede den. Også når den selv lukker efter en læk."
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure"
+    }
+  ]
+}

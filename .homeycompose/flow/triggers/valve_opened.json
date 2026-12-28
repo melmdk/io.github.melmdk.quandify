@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "The water was opened",
+    "da": "Vandet blev åbnet"
+  },
+  "hint": {
+    "en": "When the valve reports that it is open, no matter who opened it",
+    "da": "Når ventilen melder, at den er åben, uanset hvem der åbnede den"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure"
+    }
+  ]
+}

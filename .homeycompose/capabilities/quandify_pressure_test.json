@@ -1,0 +1,59 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Pressure test",
+    "da": "Trykprøvning"
+  },
+  "desc": {
+    "en": "Result of the latest pressure test",
+    "da": "Resultat af den seneste trykprøvning"
+  },
+  "values": [
+    {
+      "id": "ok",
+      "title": {
+        "en": "No leak",
+        "da": "Ingen læk"
+      }
+    },
+    {
+      "id": "leak",
+      "title": {
+        "en": "Leak found",
+        "da": "Læk fundet"
+      }
+    },
+    {
+      "id": "low_pressure",
+      "title": {
+        "en": "Pressure too low",
+        "da": "For lavt tryk"
+      }
+    },
+    {
+      "id": "postponed",
+      "title": {
+        "en": "Postponed",
+        "da": "Udskudt"
+      }
+    },
+    {
+      "id": "disturbed",
+      "title": {
+        "en": "Disturbed",
+        "da": "Afbrudt"
+      }
+    },
+    {
+      "id": "unknown",
+      "title": {
+        "en": "Unknown",
+        "da": "Ukendt"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/gauge.svg"
+}

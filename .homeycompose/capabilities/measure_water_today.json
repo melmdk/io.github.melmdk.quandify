@@ -1,0 +1,19 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Water today",
+    "da": "Vand i dag"
+  },
+  "units": {
+    "en": "L",
+    "da": "L"
+  },
+  "decimals": 0,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "chartType": "stepLine",
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/drop.svg"
+}

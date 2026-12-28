@@ -1,0 +1,33 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Water",
+    "da": "Vand"
+  },
+  "titleTrue": {
+    "en": "Open",
+    "da": "Åben"
+  },
+  "titleFalse": {
+    "en": "Closed",
+    "da": "Lukket"
+  },
+  "desc": {
+    "en": "The shut-off valve: on is open, off cuts the water",
+    "da": "Afspærringsventilen: tændt er åben, slukket lukker for vandet"
+  },
+  "getable": true,
+  "setable": true,
+  "insights": true,
+  "insightsTitleTrue": {
+    "en": "Valve opened",
+    "da": "Ventil åbnet"
+  },
+  "insightsTitleFalse": {
+    "en": "Valve closed",
+    "da": "Ventil lukket"
+  },
+  "uiComponent": "toggle",
+  "uiQuickAction": false,
+  "icon": "/assets/icons/valve.svg"
+}

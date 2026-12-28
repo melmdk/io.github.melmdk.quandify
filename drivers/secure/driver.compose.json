@@ -1,0 +1,462 @@
+{
+  "name": {
+    "en": "CubicSecure",
+    "da": "CubicSecure"
+  },
+  "class": "watervalve",
+  "capabilities": [
+    "quandify_valve",
+    "alarm_water",
+    "quandify_leak",
+    "meter_water",
+    "measure_water_today",
+    "measure_temperature",
+    "measure_temperature.min",
+    "measure_temperature.max",
+    "measure_temperature.ambient",
+    "measure_water_pressure",
+    "quandify_pressure_test",
+    "measure_signal_strength",
+    "alarm_connectivity",
+    "button.acknowledge",
+    "button.pressure_test"
+  ],
+  "capabilitiesOptions": {
+    "measure_temperature": {
+      "title": {
+        "en": "Water temperature",
+        "da": "Vandtemperatur"
+      }
+    },
+    "measure_temperature.min": {
+      "title": {
+        "en": "Lowest water temperature",
+        "da": "Laveste vandtemperatur"
+      }
+    },
+    "measure_temperature.max": {
+      "title": {
+        "en": "Highest water temperature",
+        "da": "Højeste vandtemperatur"
+      }
+    },
+    "measure_temperature.ambient": {
+      "title": {
+        "en": "Room temperature",
+        "da": "Rumtemperatur"
+      }
+    },
+    "button.acknowledge": {
+      "title": {
+        "en": "Acknowledge alarm",
+        "da": "Kvittér alarm"
+      },
+      "desc": {
+        "en": "Tell the device that you have seen the alarm",
+        "da": "Fortæl enheden, at du har set alarmen"
+      }
+    },
+    "button.pressure_test": {
+      "title": {
+        "en": "Start pressure test",
+        "da": "Start trykprøvning"
+      },
+      "desc": {
+        "en": "Closes the water for about a minute",
+        "da": "Lukker for vandet i omkring et minut"
+      }
+    }
+  },
+  "energy": {
+    "cumulative": true
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "/drivers/secure/assets/images/small.png",
+    "large": "/drivers/secure/assets/images/large.png",
+    "xlarge": "/drivers/secure/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login",
+      "template": "login_credentials",
+      "options": {
+        "logo": "/assets/icon.svg",
+        "title": {
+          "en": "Your Quandify login",
+          "da": "Dit Quandify-login"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "usernamePlaceholder": {
+          "en": "name@example.com",
+          "da": "navn@eksempel.dk"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login",
+      "template": "login_credentials",
+      "options": {
+        "logo": "/assets/icon.svg",
+        "title": {
+          "en": "Your Quandify login",
+          "da": "Dit Quandify-login"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "usernamePlaceholder": {
+          "en": "name@example.com",
+          "da": "navn@eksempel.dk"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "Water",
+        "da": "Vand"
+      },
+      "children": [
+        {
+          "id": "water_type",
+          "type": "dropdown",
+          "label": {
+            "en": "Water",
+            "da": "Vand"
+          },
+          "hint": {
+            "en": "Saved in Quandify",
+            "da": "Gemmes hos Quandify"
+          },
+          "value": "unset",
+          "values": [
+            {
+              "id": "unset",
+              "label": {
+                "en": "Not set",
+                "da": "Ikke valgt"
+              }
+            },
+            {
+              "id": "cold",
+              "label": {
+                "en": "Cold",
+                "da": "Koldt"
+              }
+            },
+            {
+              "id": "hot",
+              "label": {
+                "en": "Hot",
+                "da": "Varmt"
+              }
+            },
+            {
+              "id": "unknown",
+              "label": {
+                "en": "Unspecified",
+                "da": "Uspecificeret"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Pressure test",
+        "da": "Trykprøvning"
+      },
+      "children": [
+        {
+          "id": "pressure_time",
+          "type": "text",
+          "label": {
+            "en": "Time of day",
+            "da": "Tidspunkt"
+          },
+          "value": "04:00",
+          "hint": {
+            "en": "The daily test closes the water briefly. Example: 04:00",
+            "da": "Den daglige prøve lukker kort for vandet. Eksempel: 04:00"
+          }
+        },
+        {
+          "id": "pressure_sensitivity",
+          "type": "number",
+          "label": {
+            "en": "Pressure drop that counts as a leak",
+            "da": "Trykfald, der regnes som læk"
+          },
+          "units": {
+            "en": "bar",
+            "da": "bar"
+          },
+          "value": 0.3,
+          "hint": {
+            "en": "0.2 to 0.8",
+            "da": "0,2 til 0,8"
+          }
+        },
+        {
+          "id": "pressure_duration",
+          "type": "number",
+          "label": {
+            "en": "Duration",
+            "da": "Varighed"
+          },
+          "units": {
+            "en": "seconds",
+            "da": "sekunder"
+          },
+          "value": 45,
+          "hint": {
+            "en": "45 to 600",
+            "da": "45 til 600"
+          }
+        },
+        {
+          "id": "pressure_notify",
+          "type": "number",
+          "label": {
+            "en": "Warn after",
+            "da": "Advar efter"
+          },
+          "units": {
+            "en": "hours",
+            "da": "timer"
+          },
+          "value": 46,
+          "hint": {
+            "en": "At least 0.5. The flow card \"A pressure test found a leak\" does not wait for this.",
+            "da": "Mindst 0,5. Flowkortet \"En trykprøvning fandt en læk\" venter ikke på dette."
+          }
+        },
+        {
+          "id": "pressure_close",
+          "type": "number",
+          "label": {
+            "en": "Close the water after",
+            "da": "Luk vandet efter"
+          },
+          "units": {
+            "en": "hours",
+            "da": "timer"
+          },
+          "value": 70,
+          "hint": {
+            "en": "At least 0.5",
+            "da": "Mindst 0,5"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Medium leak",
+        "da": "Mellemstor læk"
+      },
+      "children": [
+        {
+          "id": "medium_flow",
+          "type": "number",
+          "label": {
+            "en": "Flow above",
+            "da": "Flow over"
+          },
+          "units": {
+            "en": "L/h",
+            "da": "L/t"
+          },
+          "value": 5,
+          "hint": {
+            "en": "2 to 2500",
+            "da": "2 til 2500"
+          }
+        },
+        {
+          "id": "medium_notify",
+          "type": "number",
+          "label": {
+            "en": "Warn after",
+            "da": "Advar efter"
+          },
+          "units": {
+            "en": "minutes",
+            "da": "minutter"
+          },
+          "value": 90.5,
+          "hint": {
+            "en": "0.5 to 180",
+            "da": "0,5 til 180"
+          }
+        },
+        {
+          "id": "medium_close",
+          "type": "number",
+          "label": {
+            "en": "Close the water after",
+            "da": "Luk vandet efter"
+          },
+          "units": {
+            "en": "minutes",
+            "da": "minutter"
+          },
+          "value": 90.5,
+          "hint": {
+            "en": "At least 0.5",
+            "da": "Mindst 0,5"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "Large leak",
+        "da": "Stor læk"
+      },
+      "children": [
+        {
+          "id": "large_flow",
+          "type": "number",
+          "label": {
+            "en": "Flow above",
+            "da": "Flow over"
+          },
+          "units": {
+            "en": "L/h",
+            "da": "L/t"
+          },
+          "value": 1500,
+          "hint": {
+            "en": "At least 500",
+            "da": "Mindst 500"
+          }
+        },
+        {
+          "id": "large_notify",
+          "type": "number",
+          "label": {
+            "en": "Warn after",
+            "da": "Advar efter"
+          },
+          "units": {
+            "en": "seconds",
+            "da": "sekunder"
+          },
+          "value": 90,
+          "hint": {
+            "en": "At least 30",
+            "da": "Mindst 30"
+          }
+        },
+        {
+          "id": "large_close",
+          "type": "number",
+          "label": {
+            "en": "Close the water after",
+            "da": "Luk vandet efter"
+          },
+          "units": {
+            "en": "seconds",
+            "da": "sekunder"
+          },
+          "value": 90,
+          "hint": {
+            "en": "At least 30",
+            "da": "Mindst 30"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "About the device",
+        "da": "Om enheden"
+      },
+      "children": [
+        {
+          "id": "serial",
+          "type": "label",
+          "label": {
+            "en": "Serial number",
+            "da": "Serienummer"
+          },
+          "value": "-"
+        },
+        {
+          "id": "firmware",
+          "type": "label",
+          "label": {
+            "en": "Firmware",
+            "da": "Firmware"
+          },
+          "value": "-"
+        },
+        {
+          "id": "hardware",
+          "type": "label",
+          "label": {
+            "en": "Hardware version",
+            "da": "Hardwareversion"
+          },
+          "value": "-"
+        },
+        {
+          "id": "last_report",
+          "type": "label",
+          "label": {
+            "en": "Latest report",
+            "da": "Seneste rapport"
+          },
+          "value": "-"
+        }
+      ]
+    }
+  ]
+}

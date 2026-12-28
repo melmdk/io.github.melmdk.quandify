@@ -1,0 +1,45 @@
+{
+  "title": {
+    "en": "Turn beep on alarm on or off",
+    "da": "Slå bip ved alarm til eller fra"
+  },
+  "titleFormatted": {
+    "en": "Turn beep on alarm [[state]]",
+    "da": "Slå bip ved alarm [[state]]"
+  },
+  "hint": {
+    "en": "Not all models can do this",
+    "da": "Ikke alle modeller kan dette"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure|watergrip|meter|detector"
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "Beep",
+        "da": "Bip"
+      },
+      "values": [
+        {
+          "id": "on",
+          "title": {
+            "en": "on",
+            "da": "til"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "en": "off",
+            "da": "fra"
+          }
+        }
+      ]
+    }
+  ]
+}

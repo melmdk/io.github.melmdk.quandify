@@ -1,0 +1,19 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Water pressure",
+    "da": "Vandtryk"
+  },
+  "units": {
+    "en": "bar",
+    "da": "bar"
+  },
+  "decimals": 2,
+  "min": 0,
+  "getable": true,
+  "setable": false,
+  "insights": true,
+  "chartType": "spline",
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/gauge.svg"
+}

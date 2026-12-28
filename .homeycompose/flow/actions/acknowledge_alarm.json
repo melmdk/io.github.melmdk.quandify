@@ -1,0 +1,13 @@
+{
+  "title": {
+    "en": "Acknowledge the alarm",
+    "da": "Kvittér for alarmen"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure|watergrip|meter|detector"
+    }
+  ]
+}

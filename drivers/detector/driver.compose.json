@@ -1,0 +1,162 @@
+{
+  "name": {
+    "en": "CubicDetector",
+    "da": "CubicDetector"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "alarm_water",
+    "quandify_leak",
+    "measure_temperature",
+    "measure_humidity",
+    "measure_battery",
+    "alarm_battery",
+    "measure_signal_strength",
+    "alarm_connectivity",
+    "button.acknowledge"
+  ],
+  "capabilitiesOptions": {
+    "button.acknowledge": {
+      "title": {
+        "en": "Acknowledge alarm",
+        "da": "Kvittér alarm"
+      },
+      "desc": {
+        "en": "Tell the device that you have seen the alarm",
+        "da": "Fortæl enheden, at du har set alarmen"
+      }
+    }
+  },
+  "energy": {
+    "batteries": [
+      "CR123A"
+    ]
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "/drivers/detector/assets/images/small.png",
+    "large": "/drivers/detector/assets/images/large.png",
+    "xlarge": "/drivers/detector/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login",
+      "template": "login_credentials",
+      "options": {
+        "logo": "/assets/icon.svg",
+        "title": {
+          "en": "Your Quandify login",
+          "da": "Dit Quandify-login"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "usernamePlaceholder": {
+          "en": "name@example.com",
+          "da": "navn@eksempel.dk"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login",
+      "template": "login_credentials",
+      "options": {
+        "logo": "/assets/icon.svg",
+        "title": {
+          "en": "Your Quandify login",
+          "da": "Dit Quandify-login"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "usernamePlaceholder": {
+          "en": "name@example.com",
+          "da": "navn@eksempel.dk"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "type": "group",
+      "label": {
+        "en": "About the device",
+        "da": "Om enheden"
+      },
+      "children": [
+        {
+          "id": "serial",
+          "type": "label",
+          "label": {
+            "en": "Serial number",
+            "da": "Serienummer"
+          },
+          "value": "-"
+        },
+        {
+          "id": "firmware",
+          "type": "label",
+          "label": {
+            "en": "Firmware",
+            "da": "Firmware"
+          },
+          "value": "-"
+        },
+        {
+          "id": "hardware",
+          "type": "label",
+          "label": {
+            "en": "Hardware version",
+            "da": "Hardwareversion"
+          },
+          "value": "-"
+        },
+        {
+          "id": "last_report",
+          "type": "label",
+          "label": {
+            "en": "Latest report",
+            "da": "Seneste rapport"
+          },
+          "value": "-"
+        }
+      ]
+    }
+  ]
+}

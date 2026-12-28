@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Start a pressure test",
+    "da": "Start en trykprøvning"
+  },
+  "hint": {
+    "en": "Closes the water for about a minute",
+    "da": "Lukker for vandet i omkring et minut"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure"
+    }
+  ]
+}

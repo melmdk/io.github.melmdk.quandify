@@ -1,0 +1,1886 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "io.github.melmdk.quandify",
+  "version": "0.1.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "brandColor": "#1B6E8C",
+  "name": {
+    "en": "Quandify Water",
+    "da": "Quandify vand"
+  },
+  "description": {
+    "en": "Unofficial app for Quandify water meters, leak detectors and shut-off valves",
+    "da": "Uofficiel app til vandmålere, læksensorer og afspærringsventiler fra Quandify"
+  },
+  "category": [
+    "appliances",
+    "security"
+  ],
+  "tags": {
+    "en": [
+      "quandify",
+      "cubicsecure",
+      "water grip",
+      "cubicmeter",
+      "cubicdetector",
+      "lk systems",
+      "water",
+      "leak",
+      "valve"
+    ],
+    "da": [
+      "vand",
+      "læk",
+      "ventil",
+      "vandmåler",
+      "lækage"
+    ]
+  },
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Martin Lindberg Mogensen",
+    "email": "martin@melm.dk"
+  },
+  "source": "https://github.com/melmdk/io.github.melmdk.quandify",
+  "support": "https://github.com/melmdk/io.github.melmdk.quandify/issues",
+  "bugs": {
+    "url": "https://github.com/melmdk/io.github.melmdk.quandify/issues"
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "The leak state changed",
+          "da": "Lækstatus ændrede sig"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure|watergrip|meter|detector"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "state",
+            "type": "string",
+            "title": {
+              "en": "Leak",
+              "da": "Læk"
+            },
+            "example": {
+              "en": "Medium leak",
+              "da": "Mellemstor læk"
+            }
+          },
+          {
+            "name": "flow",
+            "type": "number",
+            "title": {
+              "en": "Mean flow (L/h)",
+              "da": "Middelflow (L/t)"
+            },
+            "example": 12
+          }
+        ],
+        "id": "leak_changed"
+      },
+      {
+        "title": {
+          "en": "A pressure test finished",
+          "da": "En trykprøvning er færdig"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "result",
+            "type": "string",
+            "title": {
+              "en": "Result",
+              "da": "Resultat"
+            },
+            "example": {
+              "en": "No leak",
+              "da": "Ingen læk"
+            }
+          },
+          {
+            "name": "pressure",
+            "type": "number",
+            "title": {
+              "en": "Pressure at start (bar)",
+              "da": "Tryk ved start (bar)"
+            },
+            "example": 4.1
+          },
+          {
+            "name": "drop",
+            "type": "number",
+            "title": {
+              "en": "Pressure drop (bar)",
+              "da": "Trykfald (bar)"
+            },
+            "example": 0.35
+          }
+        ],
+        "id": "pressure_test_done"
+      },
+      {
+        "title": {
+          "en": "A pressure test found a leak",
+          "da": "En trykprøvning fandt en læk"
+        },
+        "hint": {
+          "en": "At once, also when the device itself waits before it warns or closes the water",
+          "da": "Med det samme, også når enheden selv venter med at advare eller lukke vandet"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "result",
+            "type": "string",
+            "title": {
+              "en": "Result",
+              "da": "Resultat"
+            },
+            "example": {
+              "en": "No leak",
+              "da": "Ingen læk"
+            }
+          },
+          {
+            "name": "pressure",
+            "type": "number",
+            "title": {
+              "en": "Pressure at start (bar)",
+              "da": "Tryk ved start (bar)"
+            },
+            "example": 4.1
+          },
+          {
+            "name": "drop",
+            "type": "number",
+            "title": {
+              "en": "Pressure drop (bar)",
+              "da": "Trykfald (bar)"
+            },
+            "example": 0.35
+          }
+        ],
+        "id": "pressure_test_leak"
+      },
+      {
+        "title": {
+          "en": "Quandify sent an alert",
+          "da": "Quandify sendte en besked"
+        },
+        "hint": {
+          "en": "Every alert in the Quandify app, also types that have no card of their own, such as frost",
+          "da": "Alle beskeder i Quandify-appen, også typer uden eget kort, fx frost"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure|watergrip|meter|detector"
+          }
+        ],
+        "tokens": [
+          {
+            "name": "type",
+            "type": "string",
+            "title": {
+              "en": "Type",
+              "da": "Type"
+            },
+            "example": "deviceLeak"
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "title": {
+              "en": "State",
+              "da": "Status"
+            },
+            "example": "medium"
+          }
+        ],
+        "id": "quandify_message"
+      },
+      {
+        "title": {
+          "en": "The water was closed",
+          "da": "Vandet blev lukket"
+        },
+        "hint": {
+          "en": "When the valve reports that it is closed, no matter who closed it. Also when it closes by itself after a leak.",
+          "da": "Når ventilen melder, at den er lukket, uanset hvem der lukkede den. Også når den selv lukker efter en læk."
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure"
+          }
+        ],
+        "id": "valve_closed"
+      },
+      {
+        "title": {
+          "en": "The valve did not react",
+          "da": "Ventilen reagerede ikke"
+        },
+        "hint": {
+          "en": "When the valve does not confirm a command from Homey",
+          "da": "Når ventilen ikke bekræfter en kommando fra Homey"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure"
+          }
+        ],
+        "id": "valve_failed"
+      },
+      {
+        "title": {
+          "en": "The water was opened",
+          "da": "Vandet blev åbnet"
+        },
+        "hint": {
+          "en": "When the valve reports that it is open, no matter who opened it",
+          "da": "Når ventilen melder, at den er åben, uanset hvem der åbnede den"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure"
+          }
+        ],
+        "id": "valve_opened"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "The leak state !{{is|is not}}...",
+          "da": "Lækstatus !{{er|er ikke}}..."
+        },
+        "titleFormatted": {
+          "en": "The leak state !{{is|is not}} [[state]]",
+          "da": "Lækstatus !{{er|er ikke}} [[state]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure|watergrip|meter|detector"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "Leak",
+              "da": "Læk"
+            },
+            "values": [
+              {
+                "id": "noLeak",
+                "title": {
+                  "en": "No leak",
+                  "da": "Ingen læk"
+                }
+              },
+              {
+                "id": "pressure",
+                "title": {
+                  "en": "Pressure loss",
+                  "da": "Tryktab"
+                }
+              },
+              {
+                "id": "small",
+                "title": {
+                  "en": "Small leak",
+                  "da": "Lille læk"
+                }
+              },
+              {
+                "id": "medium",
+                "title": {
+                  "en": "Medium leak",
+                  "da": "Mellemstor læk"
+                }
+              },
+              {
+                "id": "large",
+                "title": {
+                  "en": "Large leak",
+                  "da": "Stor læk"
+                }
+              },
+              {
+                "id": "forceOpen",
+                "title": {
+                  "en": "Valve held open",
+                  "da": "Ventil holdt åben"
+                }
+              },
+              {
+                "id": "unknown",
+                "title": {
+                  "en": "Unknown",
+                  "da": "Ukendt"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "leak_is"
+      },
+      {
+        "title": {
+          "en": "The water !{{is|is not}} open",
+          "da": "Vandet !{{er|er ikke}} åbent"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure"
+          }
+        ],
+        "id": "valve_is_open"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Acknowledge the alarm",
+          "da": "Kvittér for alarmen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure|watergrip|meter|detector"
+          }
+        ],
+        "id": "acknowledge_alarm"
+      },
+      {
+        "title": {
+          "en": "Beep",
+          "da": "Bip"
+        },
+        "titleFormatted": {
+          "en": "Beep for [[seconds]] s",
+          "da": "Bip i [[seconds]] s"
+        },
+        "hint": {
+          "en": "Not all models can do this",
+          "da": "Ikke alle modeller kan dette"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure|watergrip|meter|detector"
+          },
+          {
+            "type": "number",
+            "name": "seconds",
+            "title": {
+              "en": "Seconds",
+              "da": "Sekunder"
+            },
+            "min": 1,
+            "max": 60,
+            "step": 1,
+            "value": 5
+          }
+        ],
+        "id": "beep"
+      },
+      {
+        "title": {
+          "en": "Turn beep on alarm on or off",
+          "da": "Slå bip ved alarm til eller fra"
+        },
+        "titleFormatted": {
+          "en": "Turn beep on alarm [[state]]",
+          "da": "Slå bip ved alarm [[state]]"
+        },
+        "hint": {
+          "en": "Not all models can do this",
+          "da": "Ikke alle modeller kan dette"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure|watergrip|meter|detector"
+          },
+          {
+            "type": "dropdown",
+            "name": "state",
+            "title": {
+              "en": "Beep",
+              "da": "Bip"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "on",
+                  "da": "til"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "off",
+                  "da": "fra"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "beep_on_alarm"
+      },
+      {
+        "title": {
+          "en": "Blink",
+          "da": "Blink"
+        },
+        "titleFormatted": {
+          "en": "Blink for [[seconds]] s",
+          "da": "Blink i [[seconds]] s"
+        },
+        "hint": {
+          "en": "Not all models can do this",
+          "da": "Ikke alle modeller kan dette"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure|watergrip|meter|detector"
+          },
+          {
+            "type": "number",
+            "name": "seconds",
+            "title": {
+              "en": "Seconds",
+              "da": "Sekunder"
+            },
+            "min": 1,
+            "max": 60,
+            "step": 1,
+            "value": 5
+          }
+        ],
+        "id": "blink"
+      },
+      {
+        "title": {
+          "en": "Close the water",
+          "da": "Luk for vandet"
+        },
+        "hint": {
+          "en": "Cuts the water behind the valve until it is opened again",
+          "da": "Lukker for vandet efter ventilen, indtil den åbnes igen"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure"
+          }
+        ],
+        "id": "close_valve"
+      },
+      {
+        "title": {
+          "en": "Set the frost limit",
+          "da": "Sæt frostgrænsen"
+        },
+        "titleFormatted": {
+          "en": "Set the frost limit to [[degrees]] °C",
+          "da": "Sæt frostgrænsen til [[degrees]] °C"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=detector"
+          },
+          {
+            "type": "number",
+            "name": "degrees",
+            "title": {
+              "en": "Degrees",
+              "da": "Grader"
+            },
+            "min": -25,
+            "max": 60,
+            "step": 1,
+            "value": 2
+          }
+        ],
+        "id": "freeze_limit"
+      },
+      {
+        "title": {
+          "en": "Open the water",
+          "da": "Åbn for vandet"
+        },
+        "hint": {
+          "en": "Make sure no leak is active first",
+          "da": "Sørg først for, at der ikke er en aktiv læk"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure"
+          }
+        ],
+        "id": "open_valve"
+      },
+      {
+        "title": {
+          "en": "Start a pressure test",
+          "da": "Start en trykprøvning"
+        },
+        "hint": {
+          "en": "Closes the water for about a minute",
+          "da": "Lukker for vandet i omkring et minut"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=secure"
+          }
+        ],
+        "id": "pressure_test"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "CubicDetector",
+        "da": "CubicDetector"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_water",
+        "quandify_leak",
+        "measure_temperature",
+        "measure_humidity",
+        "measure_battery",
+        "alarm_battery",
+        "measure_signal_strength",
+        "alarm_connectivity",
+        "button.acknowledge"
+      ],
+      "capabilitiesOptions": {
+        "button.acknowledge": {
+          "title": {
+            "en": "Acknowledge alarm",
+            "da": "Kvittér alarm"
+          },
+          "desc": {
+            "en": "Tell the device that you have seen the alarm",
+            "da": "Fortæl enheden, at du har set alarmen"
+          }
+        }
+      },
+      "energy": {
+        "batteries": [
+          "CR123A"
+        ]
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/detector/assets/images/small.png",
+        "large": "/drivers/detector/assets/images/large.png",
+        "xlarge": "/drivers/detector/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "/assets/icon.svg",
+            "title": {
+              "en": "Your Quandify login",
+              "da": "Dit Quandify-login"
+            },
+            "usernameLabel": {
+              "en": "E-mail address",
+              "da": "E-mailadresse"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com",
+              "da": "navn@eksempel.dk"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "da": "Adgangskode"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "da": "Adgangskode"
+            }
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "/assets/icon.svg",
+            "title": {
+              "en": "Your Quandify login",
+              "da": "Dit Quandify-login"
+            },
+            "usernameLabel": {
+              "en": "E-mail address",
+              "da": "E-mailadresse"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com",
+              "da": "navn@eksempel.dk"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "da": "Adgangskode"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "da": "Adgangskode"
+            }
+          }
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "About the device",
+            "da": "Om enheden"
+          },
+          "children": [
+            {
+              "id": "serial",
+              "type": "label",
+              "label": {
+                "en": "Serial number",
+                "da": "Serienummer"
+              },
+              "value": "-"
+            },
+            {
+              "id": "firmware",
+              "type": "label",
+              "label": {
+                "en": "Firmware",
+                "da": "Firmware"
+              },
+              "value": "-"
+            },
+            {
+              "id": "hardware",
+              "type": "label",
+              "label": {
+                "en": "Hardware version",
+                "da": "Hardwareversion"
+              },
+              "value": "-"
+            },
+            {
+              "id": "last_report",
+              "type": "label",
+              "label": {
+                "en": "Latest report",
+                "da": "Seneste rapport"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ],
+      "id": "detector"
+    },
+    {
+      "name": {
+        "en": "CubicMeter",
+        "da": "CubicMeter"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_water",
+        "quandify_leak",
+        "meter_water",
+        "measure_water_today",
+        "measure_temperature",
+        "measure_temperature.min",
+        "measure_temperature.max",
+        "measure_temperature.ambient",
+        "alarm_battery",
+        "measure_signal_strength",
+        "alarm_connectivity",
+        "button.acknowledge"
+      ],
+      "capabilitiesOptions": {
+        "measure_temperature": {
+          "title": {
+            "en": "Water temperature",
+            "da": "Vandtemperatur"
+          }
+        },
+        "measure_temperature.min": {
+          "title": {
+            "en": "Lowest water temperature",
+            "da": "Laveste vandtemperatur"
+          }
+        },
+        "measure_temperature.max": {
+          "title": {
+            "en": "Highest water temperature",
+            "da": "Højeste vandtemperatur"
+          }
+        },
+        "measure_temperature.ambient": {
+          "title": {
+            "en": "Room temperature",
+            "da": "Rumtemperatur"
+          }
+        },
+        "button.acknowledge": {
+          "title": {
+            "en": "Acknowledge alarm",
+            "da": "Kvittér alarm"
+          },
+          "desc": {
+            "en": "Tell the device that you have seen the alarm",
+            "da": "Fortæl enheden, at du har set alarmen"
+          }
+        }
+      },
+      "energy": {
+        "cumulative": true,
+        "batteries": [
+          "INTERNAL"
+        ]
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/meter/assets/images/small.png",
+        "large": "/drivers/meter/assets/images/large.png",
+        "xlarge": "/drivers/meter/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "/assets/icon.svg",
+            "title": {
+              "en": "Your Quandify login",
+              "da": "Dit Quandify-login"
+            },
+            "usernameLabel": {
+              "en": "E-mail address",
+              "da": "E-mailadresse"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com",
+              "da": "navn@eksempel.dk"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "da": "Adgangskode"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "da": "Adgangskode"
+            }
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "/assets/icon.svg",
+            "title": {
+              "en": "Your Quandify login",
+              "da": "Dit Quandify-login"
+            },
+            "usernameLabel": {
+              "en": "E-mail address",
+              "da": "E-mailadresse"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com",
+              "da": "navn@eksempel.dk"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "da": "Adgangskode"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "da": "Adgangskode"
+            }
+          }
+        }
+      ],
+      "settings": [
+        {
+          "id": "water_type",
+          "type": "dropdown",
+          "label": {
+            "en": "Water",
+            "da": "Vand"
+          },
+          "hint": {
+            "en": "Saved in Quandify",
+            "da": "Gemmes hos Quandify"
+          },
+          "value": "unset",
+          "values": [
+            {
+              "id": "unset",
+              "label": {
+                "en": "Not set",
+                "da": "Ikke valgt"
+              }
+            },
+            {
+              "id": "cold",
+              "label": {
+                "en": "Cold",
+                "da": "Koldt"
+              }
+            },
+            {
+              "id": "hot",
+              "label": {
+                "en": "Hot",
+                "da": "Varmt"
+              }
+            },
+            {
+              "id": "unknown",
+              "label": {
+                "en": "Unspecified",
+                "da": "Uspecificeret"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "About the device",
+            "da": "Om enheden"
+          },
+          "children": [
+            {
+              "id": "serial",
+              "type": "label",
+              "label": {
+                "en": "Serial number",
+                "da": "Serienummer"
+              },
+              "value": "-"
+            },
+            {
+              "id": "firmware",
+              "type": "label",
+              "label": {
+                "en": "Firmware",
+                "da": "Firmware"
+              },
+              "value": "-"
+            },
+            {
+              "id": "hardware",
+              "type": "label",
+              "label": {
+                "en": "Hardware version",
+                "da": "Hardwareversion"
+              },
+              "value": "-"
+            },
+            {
+              "id": "last_report",
+              "type": "label",
+              "label": {
+                "en": "Latest report",
+                "da": "Seneste rapport"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ],
+      "id": "meter"
+    },
+    {
+      "name": {
+        "en": "CubicSecure",
+        "da": "CubicSecure"
+      },
+      "class": "watervalve",
+      "capabilities": [
+        "quandify_valve",
+        "alarm_water",
+        "quandify_leak",
+        "meter_water",
+        "measure_water_today",
+        "measure_temperature",
+        "measure_temperature.min",
+        "measure_temperature.max",
+        "measure_temperature.ambient",
+        "measure_water_pressure",
+        "quandify_pressure_test",
+        "measure_signal_strength",
+        "alarm_connectivity",
+        "button.acknowledge",
+        "button.pressure_test"
+      ],
+      "capabilitiesOptions": {
+        "measure_temperature": {
+          "title": {
+            "en": "Water temperature",
+            "da": "Vandtemperatur"
+          }
+        },
+        "measure_temperature.min": {
+          "title": {
+            "en": "Lowest water temperature",
+            "da": "Laveste vandtemperatur"
+          }
+        },
+        "measure_temperature.max": {
+          "title": {
+            "en": "Highest water temperature",
+            "da": "Højeste vandtemperatur"
+          }
+        },
+        "measure_temperature.ambient": {
+          "title": {
+            "en": "Room temperature",
+            "da": "Rumtemperatur"
+          }
+        },
+        "button.acknowledge": {
+          "title": {
+            "en": "Acknowledge alarm",
+            "da": "Kvittér alarm"
+          },
+          "desc": {
+            "en": "Tell the device that you have seen the alarm",
+            "da": "Fortæl enheden, at du har set alarmen"
+          }
+        },
+        "button.pressure_test": {
+          "title": {
+            "en": "Start pressure test",
+            "da": "Start trykprøvning"
+          },
+          "desc": {
+            "en": "Closes the water for about a minute",
+            "da": "Lukker for vandet i omkring et minut"
+          }
+        }
+      },
+      "energy": {
+        "cumulative": true
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/secure/assets/images/small.png",
+        "large": "/drivers/secure/assets/images/large.png",
+        "xlarge": "/drivers/secure/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "/assets/icon.svg",
+            "title": {
+              "en": "Your Quandify login",
+              "da": "Dit Quandify-login"
+            },
+            "usernameLabel": {
+              "en": "E-mail address",
+              "da": "E-mailadresse"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com",
+              "da": "navn@eksempel.dk"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "da": "Adgangskode"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "da": "Adgangskode"
+            }
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "/assets/icon.svg",
+            "title": {
+              "en": "Your Quandify login",
+              "da": "Dit Quandify-login"
+            },
+            "usernameLabel": {
+              "en": "E-mail address",
+              "da": "E-mailadresse"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com",
+              "da": "navn@eksempel.dk"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "da": "Adgangskode"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "da": "Adgangskode"
+            }
+          }
+        }
+      ],
+      "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "Water",
+            "da": "Vand"
+          },
+          "children": [
+            {
+              "id": "water_type",
+              "type": "dropdown",
+              "label": {
+                "en": "Water",
+                "da": "Vand"
+              },
+              "hint": {
+                "en": "Saved in Quandify",
+                "da": "Gemmes hos Quandify"
+              },
+              "value": "unset",
+              "values": [
+                {
+                  "id": "unset",
+                  "label": {
+                    "en": "Not set",
+                    "da": "Ikke valgt"
+                  }
+                },
+                {
+                  "id": "cold",
+                  "label": {
+                    "en": "Cold",
+                    "da": "Koldt"
+                  }
+                },
+                {
+                  "id": "hot",
+                  "label": {
+                    "en": "Hot",
+                    "da": "Varmt"
+                  }
+                },
+                {
+                  "id": "unknown",
+                  "label": {
+                    "en": "Unspecified",
+                    "da": "Uspecificeret"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Pressure test",
+            "da": "Trykprøvning"
+          },
+          "children": [
+            {
+              "id": "pressure_time",
+              "type": "text",
+              "label": {
+                "en": "Time of day",
+                "da": "Tidspunkt"
+              },
+              "value": "04:00",
+              "hint": {
+                "en": "The daily test closes the water briefly. Example: 04:00",
+                "da": "Den daglige prøve lukker kort for vandet. Eksempel: 04:00"
+              }
+            },
+            {
+              "id": "pressure_sensitivity",
+              "type": "number",
+              "label": {
+                "en": "Pressure drop that counts as a leak",
+                "da": "Trykfald, der regnes som læk"
+              },
+              "units": {
+                "en": "bar",
+                "da": "bar"
+              },
+              "value": 0.3,
+              "hint": {
+                "en": "0.2 to 0.8",
+                "da": "0,2 til 0,8"
+              }
+            },
+            {
+              "id": "pressure_duration",
+              "type": "number",
+              "label": {
+                "en": "Duration",
+                "da": "Varighed"
+              },
+              "units": {
+                "en": "seconds",
+                "da": "sekunder"
+              },
+              "value": 45,
+              "hint": {
+                "en": "45 to 600",
+                "da": "45 til 600"
+              }
+            },
+            {
+              "id": "pressure_notify",
+              "type": "number",
+              "label": {
+                "en": "Warn after",
+                "da": "Advar efter"
+              },
+              "units": {
+                "en": "hours",
+                "da": "timer"
+              },
+              "value": 46,
+              "hint": {
+                "en": "At least 0.5. The flow card \"A pressure test found a leak\" does not wait for this.",
+                "da": "Mindst 0,5. Flowkortet \"En trykprøvning fandt en læk\" venter ikke på dette."
+              }
+            },
+            {
+              "id": "pressure_close",
+              "type": "number",
+              "label": {
+                "en": "Close the water after",
+                "da": "Luk vandet efter"
+              },
+              "units": {
+                "en": "hours",
+                "da": "timer"
+              },
+              "value": 70,
+              "hint": {
+                "en": "At least 0.5",
+                "da": "Mindst 0,5"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Medium leak",
+            "da": "Mellemstor læk"
+          },
+          "children": [
+            {
+              "id": "medium_flow",
+              "type": "number",
+              "label": {
+                "en": "Flow above",
+                "da": "Flow over"
+              },
+              "units": {
+                "en": "L/h",
+                "da": "L/t"
+              },
+              "value": 5,
+              "hint": {
+                "en": "2 to 2500",
+                "da": "2 til 2500"
+              }
+            },
+            {
+              "id": "medium_notify",
+              "type": "number",
+              "label": {
+                "en": "Warn after",
+                "da": "Advar efter"
+              },
+              "units": {
+                "en": "minutes",
+                "da": "minutter"
+              },
+              "value": 90.5,
+              "hint": {
+                "en": "0.5 to 180",
+                "da": "0,5 til 180"
+              }
+            },
+            {
+              "id": "medium_close",
+              "type": "number",
+              "label": {
+                "en": "Close the water after",
+                "da": "Luk vandet efter"
+              },
+              "units": {
+                "en": "minutes",
+                "da": "minutter"
+              },
+              "value": 90.5,
+              "hint": {
+                "en": "At least 0.5",
+                "da": "Mindst 0,5"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Large leak",
+            "da": "Stor læk"
+          },
+          "children": [
+            {
+              "id": "large_flow",
+              "type": "number",
+              "label": {
+                "en": "Flow above",
+                "da": "Flow over"
+              },
+              "units": {
+                "en": "L/h",
+                "da": "L/t"
+              },
+              "value": 1500,
+              "hint": {
+                "en": "At least 500",
+                "da": "Mindst 500"
+              }
+            },
+            {
+              "id": "large_notify",
+              "type": "number",
+              "label": {
+                "en": "Warn after",
+                "da": "Advar efter"
+              },
+              "units": {
+                "en": "seconds",
+                "da": "sekunder"
+              },
+              "value": 90,
+              "hint": {
+                "en": "At least 30",
+                "da": "Mindst 30"
+              }
+            },
+            {
+              "id": "large_close",
+              "type": "number",
+              "label": {
+                "en": "Close the water after",
+                "da": "Luk vandet efter"
+              },
+              "units": {
+                "en": "seconds",
+                "da": "sekunder"
+              },
+              "value": 90,
+              "hint": {
+                "en": "At least 30",
+                "da": "Mindst 30"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "About the device",
+            "da": "Om enheden"
+          },
+          "children": [
+            {
+              "id": "serial",
+              "type": "label",
+              "label": {
+                "en": "Serial number",
+                "da": "Serienummer"
+              },
+              "value": "-"
+            },
+            {
+              "id": "firmware",
+              "type": "label",
+              "label": {
+                "en": "Firmware",
+                "da": "Firmware"
+              },
+              "value": "-"
+            },
+            {
+              "id": "hardware",
+              "type": "label",
+              "label": {
+                "en": "Hardware version",
+                "da": "Hardwareversion"
+              },
+              "value": "-"
+            },
+            {
+              "id": "last_report",
+              "type": "label",
+              "label": {
+                "en": "Latest report",
+                "da": "Seneste rapport"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ],
+      "id": "secure"
+    },
+    {
+      "name": {
+        "en": "Water Grip",
+        "da": "Water Grip"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "alarm_water",
+        "quandify_leak",
+        "meter_water",
+        "measure_water_today",
+        "measure_temperature",
+        "measure_temperature.min",
+        "measure_temperature.max",
+        "measure_temperature.ambient",
+        "measure_battery",
+        "alarm_battery",
+        "measure_signal_strength",
+        "alarm_connectivity",
+        "button.acknowledge"
+      ],
+      "capabilitiesOptions": {
+        "measure_temperature": {
+          "title": {
+            "en": "Water temperature",
+            "da": "Vandtemperatur"
+          }
+        },
+        "measure_temperature.min": {
+          "title": {
+            "en": "Lowest water temperature",
+            "da": "Laveste vandtemperatur"
+          }
+        },
+        "measure_temperature.max": {
+          "title": {
+            "en": "Highest water temperature",
+            "da": "Højeste vandtemperatur"
+          }
+        },
+        "measure_temperature.ambient": {
+          "title": {
+            "en": "Room temperature",
+            "da": "Rumtemperatur"
+          }
+        },
+        "button.acknowledge": {
+          "title": {
+            "en": "Acknowledge alarm",
+            "da": "Kvittér alarm"
+          },
+          "desc": {
+            "en": "Tell the device that you have seen the alarm",
+            "da": "Fortæl enheden, at du har set alarmen"
+          }
+        }
+      },
+      "energy": {
+        "cumulative": true,
+        "batteries": [
+          "AA",
+          "AA"
+        ]
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/watergrip/assets/images/small.png",
+        "large": "/drivers/watergrip/assets/images/large.png",
+        "xlarge": "/drivers/watergrip/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "/assets/icon.svg",
+            "title": {
+              "en": "Your Quandify login",
+              "da": "Dit Quandify-login"
+            },
+            "usernameLabel": {
+              "en": "E-mail address",
+              "da": "E-mailadresse"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com",
+              "da": "navn@eksempel.dk"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "da": "Adgangskode"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "da": "Adgangskode"
+            }
+          }
+        },
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "repair": [
+        {
+          "id": "login",
+          "template": "login_credentials",
+          "options": {
+            "logo": "/assets/icon.svg",
+            "title": {
+              "en": "Your Quandify login",
+              "da": "Dit Quandify-login"
+            },
+            "usernameLabel": {
+              "en": "E-mail address",
+              "da": "E-mailadresse"
+            },
+            "usernamePlaceholder": {
+              "en": "name@example.com",
+              "da": "navn@eksempel.dk"
+            },
+            "passwordLabel": {
+              "en": "Password",
+              "da": "Adgangskode"
+            },
+            "passwordPlaceholder": {
+              "en": "Password",
+              "da": "Adgangskode"
+            }
+          }
+        }
+      ],
+      "settings": [
+        {
+          "id": "water_type",
+          "type": "dropdown",
+          "label": {
+            "en": "Water",
+            "da": "Vand"
+          },
+          "hint": {
+            "en": "Saved in Quandify",
+            "da": "Gemmes hos Quandify"
+          },
+          "value": "unset",
+          "values": [
+            {
+              "id": "unset",
+              "label": {
+                "en": "Not set",
+                "da": "Ikke valgt"
+              }
+            },
+            {
+              "id": "cold",
+              "label": {
+                "en": "Cold",
+                "da": "Koldt"
+              }
+            },
+            {
+              "id": "hot",
+              "label": {
+                "en": "Hot",
+                "da": "Varmt"
+              }
+            },
+            {
+              "id": "unknown",
+              "label": {
+                "en": "Unspecified",
+                "da": "Uspecificeret"
+              }
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "About the device",
+            "da": "Om enheden"
+          },
+          "children": [
+            {
+              "id": "serial",
+              "type": "label",
+              "label": {
+                "en": "Serial number",
+                "da": "Serienummer"
+              },
+              "value": "-"
+            },
+            {
+              "id": "firmware",
+              "type": "label",
+              "label": {
+                "en": "Firmware",
+                "da": "Firmware"
+              },
+              "value": "-"
+            },
+            {
+              "id": "hardware",
+              "type": "label",
+              "label": {
+                "en": "Hardware version",
+                "da": "Hardwareversion"
+              },
+              "value": "-"
+            },
+            {
+              "id": "last_report",
+              "type": "label",
+              "label": {
+                "en": "Latest report",
+                "da": "Seneste rapport"
+              },
+              "value": "-"
+            }
+          ]
+        }
+      ],
+      "id": "watergrip"
+    }
+  ],
+  "capabilities": {
+    "measure_water_pressure": {
+      "type": "number",
+      "title": {
+        "en": "Water pressure",
+        "da": "Vandtryk"
+      },
+      "units": {
+        "en": "bar",
+        "da": "bar"
+      },
+      "decimals": 2,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "chartType": "spline",
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/gauge.svg"
+    },
+    "measure_water_today": {
+      "type": "number",
+      "title": {
+        "en": "Water today",
+        "da": "Vand i dag"
+      },
+      "units": {
+        "en": "L",
+        "da": "L"
+      },
+      "decimals": 0,
+      "min": 0,
+      "getable": true,
+      "setable": false,
+      "insights": true,
+      "chartType": "stepLine",
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/drop.svg"
+    },
+    "quandify_leak": {
+      "type": "enum",
+      "title": {
+        "en": "Leak",
+        "da": "Læk"
+      },
+      "values": [
+        {
+          "id": "noLeak",
+          "title": {
+            "en": "No leak",
+            "da": "Ingen læk"
+          }
+        },
+        {
+          "id": "pressure",
+          "title": {
+            "en": "Pressure loss",
+            "da": "Tryktab"
+          }
+        },
+        {
+          "id": "small",
+          "title": {
+            "en": "Small leak",
+            "da": "Lille læk"
+          }
+        },
+        {
+          "id": "medium",
+          "title": {
+            "en": "Medium leak",
+            "da": "Mellemstor læk"
+          }
+        },
+        {
+          "id": "large",
+          "title": {
+            "en": "Large leak",
+            "da": "Stor læk"
+          }
+        },
+        {
+          "id": "forceOpen",
+          "title": {
+            "en": "Valve held open",
+            "da": "Ventil holdt åben"
+          }
+        },
+        {
+          "id": "unknown",
+          "title": {
+            "en": "Unknown",
+            "da": "Ukendt"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/leak.svg"
+    },
+    "quandify_pressure_test": {
+      "type": "enum",
+      "title": {
+        "en": "Pressure test",
+        "da": "Trykprøvning"
+      },
+      "desc": {
+        "en": "Result of the latest pressure test",
+        "da": "Resultat af den seneste trykprøvning"
+      },
+      "values": [
+        {
+          "id": "ok",
+          "title": {
+            "en": "No leak",
+            "da": "Ingen læk"
+          }
+        },
+        {
+          "id": "leak",
+          "title": {
+            "en": "Leak found",
+            "da": "Læk fundet"
+          }
+        },
+        {
+          "id": "low_pressure",
+          "title": {
+            "en": "Pressure too low",
+            "da": "For lavt tryk"
+          }
+        },
+        {
+          "id": "postponed",
+          "title": {
+            "en": "Postponed",
+            "da": "Udskudt"
+          }
+        },
+        {
+          "id": "disturbed",
+          "title": {
+            "en": "Disturbed",
+            "da": "Afbrudt"
+          }
+        },
+        {
+          "id": "unknown",
+          "title": {
+            "en": "Unknown",
+            "da": "Ukendt"
+          }
+        }
+      ],
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "icon": "/assets/icons/gauge.svg"
+    },
+    "quandify_valve": {
+      "type": "boolean",
+      "title": {
+        "en": "Water",
+        "da": "Vand"
+      },
+      "titleTrue": {
+        "en": "Open",
+        "da": "Åben"
+      },
+      "titleFalse": {
+        "en": "Closed",
+        "da": "Lukket"
+      },
+      "desc": {
+        "en": "The shut-off valve: on is open, off cuts the water",
+        "da": "Afspærringsventilen: tændt er åben, slukket lukker for vandet"
+      },
+      "getable": true,
+      "setable": true,
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Valve opened",
+        "da": "Ventil åbnet"
+      },
+      "insightsTitleFalse": {
+        "en": "Valve closed",
+        "da": "Ventil lukket"
+      },
+      "uiComponent": "toggle",
+      "uiQuickAction": false,
+      "icon": "/assets/icons/valve.svg"
+    }
+  }
+}

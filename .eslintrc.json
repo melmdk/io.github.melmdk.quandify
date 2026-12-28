@@ -1,0 +1,79 @@
+{
+  "extends": "athom/homey-app",
+  "settings": {
+    "import/resolver": {
+      "node": {
+        "extensions": [
+          ".js",
+          ".ts"
+        ]
+      }
+    },
+    "node": {
+      "version": ">=16.0.0"
+    }
+  },
+  "rules": {
+    "import/no-unresolved": "off",
+    "import/extensions": "off",
+    "import/prefer-default-export": "off",
+    "node/no-missing-import": "off",
+    "node/no-unsupported-features/es-syntax": "off",
+    "node/no-unsupported-features/node-builtins": "off",
+    "prefer-destructuring": "off",
+    "no-multi-spaces": "off",
+    "no-restricted-globals": "off",
+    "no-nested-ternary": "off",
+    "no-cond-assign": [
+      "error",
+      "except-parens"
+    ],
+    "@typescript-eslint/no-floating-promises": "warn",
+    "@typescript-eslint/no-explicit-any": "off",
+    "@typescript-eslint/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_"
+      }
+    ],
+    "camelcase": "off",
+    "no-useless-constructor": "off",
+    "no-empty-function": [
+      "error",
+      {
+        "allow": [
+          "constructors"
+        ]
+      }
+    ],
+    "node/no-missing-require": "off",
+    "max-classes-per-file": "off",
+    "node/no-unsupported-features/es-builtins": "off",
+    "no-use-before-define": [
+      "error",
+      {
+        "functions": false
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "test/**/*.ts",
+        "scripts/**/*.ts"
+      ],
+      "parserOptions": {
+        "project": "./tsconfig.test.json"
+      }
+    },
+    {
+      "files": [
+        "test/**/*.ts"
+      ],
+      "rules": {
+        "@typescript-eslint/no-floating-promises": "off",
+        "homey-app/global-timers": "off"
+      }
+    }
+  ]
+}

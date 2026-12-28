@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "The valve did not react",
+    "da": "Ventilen reagerede ikke"
+  },
+  "hint": {
+    "en": "When the valve does not confirm a command from Homey",
+    "da": "Når ventilen ikke bekræfter en kommando fra Homey"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure"
+    }
+  ]
+}

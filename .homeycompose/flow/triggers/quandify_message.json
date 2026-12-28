@@ -1,0 +1,37 @@
+{
+  "title": {
+    "en": "Quandify sent an alert",
+    "da": "Quandify sendte en besked"
+  },
+  "hint": {
+    "en": "Every alert in the Quandify app, also types that have no card of their own, such as frost",
+    "da": "Alle beskeder i Quandify-appen, også typer uden eget kort, fx frost"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure|watergrip|meter|detector"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "type",
+      "type": "string",
+      "title": {
+        "en": "Type",
+        "da": "Type"
+      },
+      "example": "deviceLeak"
+    },
+    {
+      "name": "state",
+      "type": "string",
+      "title": {
+        "en": "State",
+        "da": "Status"
+      },
+      "example": "medium"
+    }
+  ]
+}

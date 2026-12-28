@@ -1,0 +1,64 @@
+{
+  "error": {
+    "login": "Quandify afviste login. Vælg \"Prøv at reparere\" på enheden, og log ind igen.",
+    "cloud": "Quandify svarede ikke. Prøv igen om lidt.",
+    "no_answer": "Intet svar fra Quandify. Kommandoen kan være udført alligevel: tjek enheden.",
+    "refused": "Quandify afviste kommandoen (kode __status__).",
+    "no_data": "Homey har endnu ingen data fra Quandify for enheden.",
+    "offline": "Enheden er offline, så kommandoen kan ikke nå frem.",
+    "valve_unknown": "Ventilens stilling er ukendt.",
+    "time": "Skriv tidspunktet som tt:mm, fx 04:00.",
+    "limits_unknown": "Quandify sendte ikke de nuværende grænser, så de blev ikke ændret.",
+    "limit": "__name__ skal være mellem __min__ og __max__.",
+    "limit_min": "__name__ skal være mindst __min__."
+  },
+  "limit": {
+    "pressure_sensitivity": "Trykprøvning: trykfald",
+    "pressure_duration": "Trykprøvning: varighed",
+    "pressure_flow": "Trykprøvning: flow",
+    "pressure_notify": "Trykprøvning: advar efter",
+    "pressure_close": "Trykprøvning: luk efter",
+    "medium_sensitivity": "Mellemstor læk: trykfald",
+    "medium_duration": "Mellemstor læk: varighed",
+    "medium_flow": "Mellemstor læk: flow",
+    "medium_notify": "Mellemstor læk: advar efter",
+    "medium_close": "Mellemstor læk: luk efter",
+    "large_sensitivity": "Stor læk: trykfald",
+    "large_duration": "Stor læk: varighed",
+    "large_flow": "Stor læk: flow",
+    "large_notify": "Stor læk: advar efter",
+    "large_close": "Stor læk: luk efter"
+  },
+  "leak": {
+    "noLeak": "Ingen læk",
+    "pressure": "Tryktab",
+    "small": "Lille læk",
+    "medium": "Mellemstor læk",
+    "large": "Stor læk",
+    "forceOpen": "Ventil holdt åben",
+    "unknown": "Ukendt"
+  },
+  "test": {
+    "ok": "Ingen læk",
+    "leak": "Læk fundet",
+    "low_pressure": "For lavt tryk",
+    "postponed": "Udskudt",
+    "disturbed": "Afbrudt",
+    "unknown": "Ukendt"
+  },
+  "valve": {
+    "waiting": "Venter på, at ventilen bekræfter. Det kan tage op til en time.",
+    "failed": "Ventilen bekræftede ikke den seneste kommando. Tjek den."
+  },
+  "outage": {
+    "login": "Log ind på Quandify igen: vælg \"Prøv at reparere\".",
+    "cloud": "Ingen forbindelse til Quandify",
+    "offline": "Enheden er offline",
+    "missing": "Enheden findes ikke længere på din Quandify-konto"
+  },
+  "pair": {
+    "unsupported": "understøttes ikke",
+    "none": "Der er ingen enheder på denne Quandify-konto.",
+    "others": "Ingen __wanted__ på denne konto. Fundet: __found__. Gå tilbage, og vælg den type."
+  }
+}

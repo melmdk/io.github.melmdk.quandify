@@ -1,0 +1,233 @@
+{
+  "name": {
+    "en": "CubicMeter",
+    "da": "CubicMeter"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "alarm_water",
+    "quandify_leak",
+    "meter_water",
+    "measure_water_today",
+    "measure_temperature",
+    "measure_temperature.min",
+    "measure_temperature.max",
+    "measure_temperature.ambient",
+    "alarm_battery",
+    "measure_signal_strength",
+    "alarm_connectivity",
+    "button.acknowledge"
+  ],
+  "capabilitiesOptions": {
+    "measure_temperature": {
+      "title": {
+        "en": "Water temperature",
+        "da": "Vandtemperatur"
+      }
+    },
+    "measure_temperature.min": {
+      "title": {
+        "en": "Lowest water temperature",
+        "da": "Laveste vandtemperatur"
+      }
+    },
+    "measure_temperature.max": {
+      "title": {
+        "en": "Highest water temperature",
+        "da": "Højeste vandtemperatur"
+      }
+    },
+    "measure_temperature.ambient": {
+      "title": {
+        "en": "Room temperature",
+        "da": "Rumtemperatur"
+      }
+    },
+    "button.acknowledge": {
+      "title": {
+        "en": "Acknowledge alarm",
+        "da": "Kvittér alarm"
+      },
+      "desc": {
+        "en": "Tell the device that you have seen the alarm",
+        "da": "Fortæl enheden, at du har set alarmen"
+      }
+    }
+  },
+  "energy": {
+    "cumulative": true,
+    "batteries": [
+      "INTERNAL"
+    ]
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "/drivers/meter/assets/images/small.png",
+    "large": "/drivers/meter/assets/images/large.png",
+    "xlarge": "/drivers/meter/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "login",
+      "template": "login_credentials",
+      "options": {
+        "logo": "/assets/icon.svg",
+        "title": {
+          "en": "Your Quandify login",
+          "da": "Dit Quandify-login"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "usernamePlaceholder": {
+          "en": "name@example.com",
+          "da": "navn@eksempel.dk"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    },
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ],
+  "repair": [
+    {
+      "id": "login",
+      "template": "login_credentials",
+      "options": {
+        "logo": "/assets/icon.svg",
+        "title": {
+          "en": "Your Quandify login",
+          "da": "Dit Quandify-login"
+        },
+        "usernameLabel": {
+          "en": "E-mail address",
+          "da": "E-mailadresse"
+        },
+        "usernamePlaceholder": {
+          "en": "name@example.com",
+          "da": "navn@eksempel.dk"
+        },
+        "passwordLabel": {
+          "en": "Password",
+          "da": "Adgangskode"
+        },
+        "passwordPlaceholder": {
+          "en": "Password",
+          "da": "Adgangskode"
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "water_type",
+      "type": "dropdown",
+      "label": {
+        "en": "Water",
+        "da": "Vand"
+      },
+      "hint": {
+        "en": "Saved in Quandify",
+        "da": "Gemmes hos Quandify"
+      },
+      "value": "unset",
+      "values": [
+        {
+          "id": "unset",
+          "label": {
+            "en": "Not set",
+            "da": "Ikke valgt"
+          }
+        },
+        {
+          "id": "cold",
+          "label": {
+            "en": "Cold",
+            "da": "Koldt"
+          }
+        },
+        {
+          "id": "hot",
+          "label": {
+            "en": "Hot",
+            "da": "Varmt"
+          }
+        },
+        {
+          "id": "unknown",
+          "label": {
+            "en": "Unspecified",
+            "da": "Uspecificeret"
+          }
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
+        "en": "About the device",
+        "da": "Om enheden"
+      },
+      "children": [
+        {
+          "id": "serial",
+          "type": "label",
+          "label": {
+            "en": "Serial number",
+            "da": "Serienummer"
+          },
+          "value": "-"
+        },
+        {
+          "id": "firmware",
+          "type": "label",
+          "label": {
+            "en": "Firmware",
+            "da": "Firmware"
+          },
+          "value": "-"
+        },
+        {
+          "id": "hardware",
+          "type": "label",
+          "label": {
+            "en": "Hardware version",
+            "da": "Hardwareversion"
+          },
+          "value": "-"
+        },
+        {
+          "id": "last_report",
+          "type": "label",
+          "label": {
+            "en": "Latest report",
+            "da": "Seneste rapport"
+          },
+          "value": "-"
+        }
+      ]
+    }
+  ]
+}

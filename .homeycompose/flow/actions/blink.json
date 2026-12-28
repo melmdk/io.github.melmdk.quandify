@@ -1,0 +1,33 @@
+{
+  "title": {
+    "en": "Blink",
+    "da": "Blink"
+  },
+  "titleFormatted": {
+    "en": "Blink for [[seconds]] s",
+    "da": "Blink i [[seconds]] s"
+  },
+  "hint": {
+    "en": "Not all models can do this",
+    "da": "Ikke alle modeller kan dette"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure|watergrip|meter|detector"
+    },
+    {
+      "type": "number",
+      "name": "seconds",
+      "title": {
+        "en": "Seconds",
+        "da": "Sekunder"
+      },
+      "min": 1,
+      "max": 60,
+      "step": 1,
+      "value": 5
+    }
+  ]
+}

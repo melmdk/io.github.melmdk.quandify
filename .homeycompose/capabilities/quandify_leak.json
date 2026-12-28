@@ -1,0 +1,62 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Leak",
+    "da": "Læk"
+  },
+  "values": [
+    {
+      "id": "noLeak",
+      "title": {
+        "en": "No leak",
+        "da": "Ingen læk"
+      }
+    },
+    {
+      "id": "pressure",
+      "title": {
+        "en": "Pressure loss",
+        "da": "Tryktab"
+      }
+    },
+    {
+      "id": "small",
+      "title": {
+        "en": "Small leak",
+        "da": "Lille læk"
+      }
+    },
+    {
+      "id": "medium",
+      "title": {
+        "en": "Medium leak",
+        "da": "Mellemstor læk"
+      }
+    },
+    {
+      "id": "large",
+      "title": {
+        "en": "Large leak",
+        "da": "Stor læk"
+      }
+    },
+    {
+      "id": "forceOpen",
+      "title": {
+        "en": "Valve held open",
+        "da": "Ventil holdt åben"
+      }
+    },
+    {
+      "id": "unknown",
+      "title": {
+        "en": "Unknown",
+        "da": "Ukendt"
+      }
+    }
+  ],
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/icons/leak.svg"
+}

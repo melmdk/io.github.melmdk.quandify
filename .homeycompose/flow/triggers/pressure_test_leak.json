@@ -1,0 +1,49 @@
+{
+  "title": {
+    "en": "A pressure test found a leak",
+    "da": "En trykprøvning fandt en læk"
+  },
+  "hint": {
+    "en": "At once, also when the device itself waits before it warns or closes the water",
+    "da": "Med det samme, også når enheden selv venter med at advare eller lukke vandet"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "result",
+      "type": "string",
+      "title": {
+        "en": "Result",
+        "da": "Resultat"
+      },
+      "example": {
+        "en": "No leak",
+        "da": "Ingen læk"
+      }
+    },
+    {
+      "name": "pressure",
+      "type": "number",
+      "title": {
+        "en": "Pressure at start (bar)",
+        "da": "Tryk ved start (bar)"
+      },
+      "example": 4.1
+    },
+    {
+      "name": "drop",
+      "type": "number",
+      "title": {
+        "en": "Pressure drop (bar)",
+        "da": "Trykfald (bar)"
+      },
+      "example": 0.35
+    }
+  ]
+}

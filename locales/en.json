@@ -1,0 +1,64 @@
+{
+  "error": {
+    "login": "Quandify refused the login. Choose \"Try to repair\" on the device and log in again.",
+    "cloud": "Quandify did not answer. Try again in a moment.",
+    "no_answer": "No answer from Quandify. The command may still have been carried out: check the device.",
+    "refused": "Quandify refused the command (code __status__).",
+    "no_data": "Homey has no data from Quandify for this device yet.",
+    "offline": "The device is offline, so the command cannot reach it.",
+    "valve_unknown": "The position of the valve is not known.",
+    "time": "Enter the time as hh:mm, for example 04:00.",
+    "limits_unknown": "Quandify did not send the present limits, so they were not changed.",
+    "limit": "__name__ must be between __min__ and __max__.",
+    "limit_min": "__name__ must be at least __min__."
+  },
+  "limit": {
+    "pressure_sensitivity": "Pressure test: pressure drop",
+    "pressure_duration": "Pressure test: duration",
+    "pressure_flow": "Pressure test: flow",
+    "pressure_notify": "Pressure test: warn after",
+    "pressure_close": "Pressure test: close after",
+    "medium_sensitivity": "Medium leak: pressure drop",
+    "medium_duration": "Medium leak: duration",
+    "medium_flow": "Medium leak: flow",
+    "medium_notify": "Medium leak: warn after",
+    "medium_close": "Medium leak: close after",
+    "large_sensitivity": "Large leak: pressure drop",
+    "large_duration": "Large leak: duration",
+    "large_flow": "Large leak: flow",
+    "large_notify": "Large leak: warn after",
+    "large_close": "Large leak: close after"
+  },
+  "leak": {
+    "noLeak": "No leak",
+    "pressure": "Pressure loss",
+    "small": "Small leak",
+    "medium": "Medium leak",
+    "large": "Large leak",
+    "forceOpen": "Valve held open",
+    "unknown": "Unknown"
+  },
+  "test": {
+    "ok": "No leak",
+    "leak": "Leak found",
+    "low_pressure": "Pressure too low",
+    "postponed": "Postponed",
+    "disturbed": "Disturbed",
+    "unknown": "Unknown"
+  },
+  "valve": {
+    "waiting": "Waiting for the valve to confirm. This can take up to an hour.",
+    "failed": "The valve did not confirm the last command. Check it."
+  },
+  "outage": {
+    "login": "Log in to Quandify again: choose \"Try to repair\".",
+    "cloud": "No connection to Quandify",
+    "offline": "The device is offline",
+    "missing": "The device is no longer in your Quandify account"
+  },
+  "pair": {
+    "unsupported": "not supported",
+    "none": "There are no devices on this Quandify account.",
+    "others": "No __wanted__ on this account. Found: __found__. Go back and choose that type."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Open the water",
+    "da": "Åbn for vandet"
+  },
+  "hint": {
+    "en": "Make sure no leak is active first",
+    "da": "Sørg først for, at der ikke er en aktiv læk"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure"
+    }
+  ]
+}

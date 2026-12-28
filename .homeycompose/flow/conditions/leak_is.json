@@ -1,0 +1,76 @@
+{
+  "title": {
+    "en": "The leak state !{{is|is not}}...",
+    "da": "Lækstatus !{{er|er ikke}}..."
+  },
+  "titleFormatted": {
+    "en": "The leak state !{{is|is not}} [[state]]",
+    "da": "Lækstatus !{{er|er ikke}} [[state]]"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure|watergrip|meter|detector"
+    },
+    {
+      "type": "dropdown",
+      "name": "state",
+      "title": {
+        "en": "Leak",
+        "da": "Læk"
+      },
+      "values": [
+        {
+          "id": "noLeak",
+          "title": {
+            "en": "No leak",
+            "da": "Ingen læk"
+          }
+        },
+        {
+          "id": "pressure",
+          "title": {
+            "en": "Pressure loss",
+            "da": "Tryktab"
+          }
+        },
+        {
+          "id": "small",
+          "title": {
+            "en": "Small leak",
+            "da": "Lille læk"
+          }
+        },
+        {
+          "id": "medium",
+          "title": {
+            "en": "Medium leak",
+            "da": "Mellemstor læk"
+          }
+        },
+        {
+          "id": "large",
+          "title": {
+            "en": "Large leak",
+            "da": "Stor læk"
+          }
+        },
+        {
+          "id": "forceOpen",
+          "title": {
+            "en": "Valve held open",
+            "da": "Ventil holdt åben"
+          }
+        },
+        {
+          "id": "unknown",
+          "title": {
+            "en": "Unknown",
+            "da": "Ukendt"
+          }
+        }
+      ]
+    }
+  ]
+}

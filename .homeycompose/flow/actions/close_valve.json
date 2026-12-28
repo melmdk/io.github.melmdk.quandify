@@ -1,0 +1,17 @@
+{
+  "title": {
+    "en": "Close the water",
+    "da": "Luk for vandet"
+  },
+  "hint": {
+    "en": "Cuts the water behind the valve until it is opened again",
+    "da": "Lukker for vandet efter ventilen, indtil den åbnes igen"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure"
+    }
+  ]
+}

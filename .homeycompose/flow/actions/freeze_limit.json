@@ -1,0 +1,29 @@
+{
+  "title": {
+    "en": "Set the frost limit",
+    "da": "Sæt frostgrænsen"
+  },
+  "titleFormatted": {
+    "en": "Set the frost limit to [[degrees]] °C",
+    "da": "Sæt frostgrænsen til [[degrees]] °C"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=detector"
+    },
+    {
+      "type": "number",
+      "name": "degrees",
+      "title": {
+        "en": "Degrees",
+        "da": "Grader"
+      },
+      "min": -25,
+      "max": 60,
+      "step": 1,
+      "value": 2
+    }
+  ]
+}

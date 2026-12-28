@@ -1,0 +1,36 @@
+{
+  "title": {
+    "en": "The leak state changed",
+    "da": "Lækstatus ændrede sig"
+  },
+  "args": [
+    {
+      "type": "device",
+      "name": "device",
+      "filter": "driver_id=secure|watergrip|meter|detector"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "state",
+      "type": "string",
+      "title": {
+        "en": "Leak",
+        "da": "Læk"
+      },
+      "example": {
+        "en": "Medium leak",
+        "da": "Mellemstor læk"
+      }
+    },
+    {
+      "name": "flow",
+      "type": "number",
+      "title": {
+        "en": "Mean flow (L/h)",
+        "da": "Middelflow (L/t)"
+      },
+      "example": 12
+    }
+  ]
+}

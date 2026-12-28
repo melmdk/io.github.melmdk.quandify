@@ -1,0 +1,57 @@
+{
+  "id": "io.github.melmdk.quandify",
+  "version": "0.1.0",
+  "compatibility": ">=12.4.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "brandColor": "#1B6E8C",
+  "name": {
+    "en": "Quandify Water",
+    "da": "Quandify vand"
+  },
+  "description": {
+    "en": "Unofficial app for Quandify water meters, leak detectors and shut-off valves",
+    "da": "Uofficiel app til vandmålere, læksensorer og afspærringsventiler fra Quandify"
+  },
+  "category": [
+    "appliances",
+    "security"
+  ],
+  "tags": {
+    "en": [
+      "quandify",
+      "cubicsecure",
+      "water grip",
+      "cubicmeter",
+      "cubicdetector",
+      "lk systems",
+      "water",
+      "leak",
+      "valve"
+    ],
+    "da": [
+      "vand",
+      "læk",
+      "ventil",
+      "vandmåler",
+      "lækage"
+    ]
+  },
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Martin Lindberg Mogensen",
+    "email": "martin@melm.dk"
+  },
+  "source": "https://github.com/melmdk/io.github.melmdk.quandify",
+  "support": "https://github.com/melmdk/io.github.melmdk.quandify/issues",
+  "bugs": {
+    "url": "https://github.com/melmdk/io.github.melmdk.quandify/issues"
+  }
+}
