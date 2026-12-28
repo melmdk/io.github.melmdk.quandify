@@ -47,7 +47,7 @@
     "unknown": "Unknown"
   },
   "valve": {
-    "waiting": "Waiting for the valve to confirm. This can take up to an hour.",
+    "waiting": "Waiting for the valve to confirm. This normally takes less than a minute.",
     "failed": "The valve did not confirm the last command. Check it."
   },
   "outage": {

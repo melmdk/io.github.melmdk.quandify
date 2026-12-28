@@ -47,7 +47,7 @@
     "unknown": "Ukendt"
   },
   "valve": {
-    "waiting": "Venter på, at ventilen bekræfter. Det kan tage op til en time.",
+    "waiting": "Venter på, at ventilen bekræfter. Det tager normalt under et minut.",
     "failed": "Ventilen bekræftede ikke den seneste kommando. Tjek den."
   },
   "outage": {

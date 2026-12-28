@@ -206,6 +206,58 @@
     {
       "type": "group",
       "label": {
+        "en": "Updates",
+        "da": "Opdatering"
+      },
+      "children": [
+        {
+          "id": "report_interval",
+          "type": "dropdown",
+          "label": {
+            "en": "New values",
+            "da": "Nye værdier"
+          },
+          "hint": {
+            "en": "A leak is always reported at once",
+            "da": "En læk meldes altid med det samme"
+          },
+          "value": "5",
+          "values": [
+            {
+              "id": "5",
+              "label": {
+                "en": "Every 5 minutes",
+                "da": "Hvert 5. minut"
+              }
+            },
+            {
+              "id": "15",
+              "label": {
+                "en": "Every 15 minutes",
+                "da": "Hvert 15. minut"
+              }
+            },
+            {
+              "id": "30",
+              "label": {
+                "en": "Every 30 minutes",
+                "da": "Hvert 30. minut"
+              }
+            },
+            {
+              "id": "off",
+              "label": {
+                "en": "Every hour (the device itself)",
+                "da": "Hver time (enheden selv)"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group",
+      "label": {
         "en": "Pressure test",
         "da": "Trykprøvning"
       },

@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2] - 2026-12-28
+
+### Added
+- CubicSecure: asks for a new report every 5 minutes instead of waiting for the hourly one. The interval is a device setting
+
+### Changed
+- A valve that has not confirmed is asked for its position, so a valve that did not move is found out in about 80 seconds
+
 ## [0.1.1] - 2026-12-28
 
 Compared with Quandify's and LK's Home Assistant integrations and the full API documentation.

@@ -6,5 +6,9 @@
   "0.1.1": {
     "en": "More reliable valve confirmation, pressure test results and leak limits.",
     "da": "Mere pålidelig bekræftelse af ventilen, resultater af trykprøvning og lækagegrænser."
+  },
+  "0.1.2": {
+    "en": "New values from the CubicSecure every 5 minutes, and quicker confirmation of the valve.",
+    "da": "Nye værdier fra CubicSecure hvert 5. minut og hurtigere bekræftelse af ventilen."
   }
 }

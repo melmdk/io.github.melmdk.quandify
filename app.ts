@@ -6,10 +6,10 @@ import type { Credentials } from './lib/client';
 import { kindOf, unknownFields } from './lib/model';
 import type { CloudDevice } from './lib/types';
 
-/** The devices report every hour, and at once when they find a leak. */
+/** The devices report every hour, when they are asked, and at once when they find a leak. */
 const POLL_MS = 2 * 60_000;
 /** After a command, look sooner. */
-const SOON_MS = [5_000, 20_000, 60_000];
+const SOON_MS = [5_000, 15_000, 25_000, 40_000, 60_000];
 /** Failed polls in a row before the devices become unavailable. */
 const MAX_FAILURES = 3;
 
@@ -70,8 +70,8 @@ class QuandifyApp extends Homey.App {
   }
 
   /** Look a few times soon, to see the effect of a command. */
-  pollSoon(): void {
-    for (const delay of SOON_MS) this.homey.setTimeout(() => this.poll().catch(this.error), delay);
+  pollSoon(delays: number[] = SOON_MS): void {
+    for (const delay of delays) this.homey.setTimeout(() => this.poll().catch(this.error), delay);
   }
 
   poll(): Promise<void> {

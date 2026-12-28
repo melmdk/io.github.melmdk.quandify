@@ -5,6 +5,7 @@ import type { CloudDevice } from '../lib/types';
 
 interface TestDevice {
   onInit(): Promise<void>;
+  onUninit(): Promise<void>;
   onCloud(device: CloudDevice): Promise<void>;
   onOutage(outage: string): Promise<void>;
   setValve(open: boolean): Promise<void>;
@@ -263,4 +264,87 @@ test('without a new report a command is never confirmed', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 76 * 60_000 });
   await device.onCloud(secure());
   assert.deepEqual(triggers(), ['valve_failed']);
+});
+
+const STATUS = ['send-status-report', undefined];
+/** Let the minute timer of the device run for this many minutes. */
+async function minutes(t: any, count: number): Promise<void> {
+  for (let i = 0; i < count; i += 1) {
+    t.mock.timers.tick(60_000);
+    env.intervals.forEach((run) => run());
+    // eslint-disable-next-line no-await-in-loop
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+}
+
+test('asks for a new report every 5 minutes, also when nothing was chosen in the settings', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  await device.onCloud(secure({ last_status: now() }));
+  await minutes(t, 4);
+  assert.deepEqual(env.commands, []);
+  await minutes(t, 1);
+  assert.deepEqual(env.commands, [STATUS]);
+  await device.onCloud(secure({ last_status: now() + 3 }));
+  await minutes(t, 5);
+  assert.deepEqual(env.commands, [STATUS, STATUS]);
+});
+
+test('a device that does not answer is asked no more often than that', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  env.client.command = async (_id: string, command: string) => {
+    env.commands.push([command, undefined]);
+    throw new Error('429');
+  };
+  await device.onCloud(secure()); // an old report
+  await minutes(t, 10);
+  assert.equal(env.commands.length, 2);
+  assert.equal(env.warning, '');
+});
+
+test('the interval can be longer, or off', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  env.settings.report_interval = '15';
+  await device.onCloud(secure({ last_status: now() }));
+  await minutes(t, 14);
+  assert.deepEqual(env.commands, []);
+  await minutes(t, 1);
+  assert.deepEqual(env.commands, [STATUS]);
+  env.settings.report_interval = 'off';
+  await minutes(t, 120);
+  assert.deepEqual(env.commands, [STATUS]);
+});
+
+test('no report is asked for without data, while offline, or after the device is gone', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  await minutes(t, 6);
+  await device.onCloud(secure({ is_offline: true }));
+  await minutes(t, 6);
+  assert.deepEqual(env.commands, []);
+  await device.onUninit();
+  assert.equal(env.intervals.length, 0);
+});
+
+test('a valve that has not confirmed is asked, and one that did not move is found out soon', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  await device.onCloud(secure({ last_status: now() }));
+  await device.setValve(false);
+  const [first, second] = env.timers;
+  t.mock.timers.tick(first.ms);
+  first.run();
+  assert.deepEqual(env.commands, [['close-valve', undefined], STATUS]);
+  await device.onCloud(secure({ last_status: now() + 3 })); // still moving
+  assert.equal(env.warning, 'valve.waiting');
+  t.mock.timers.tick(second.ms - first.ms);
+  second.run();
+  assert.equal(env.commands.length, 3);
+  await device.onCloud(secure({ last_status: now() + 3 }));
+  assert.deepEqual(triggers(), ['valve_failed']);
+});
+
+test('a confirmed valve is not asked again', async () => {
+  await device.onCloud(secure());
+  await device.setValve(false);
+  await device.onCloud(secure({ last_status: now() + 5 }, { valve_state: 'closed' }));
+  env.timers.forEach(({ run }) => run());
+  assert.deepEqual(env.commands, [['close-valve', undefined]]);
 });

@@ -14,7 +14,7 @@ export type ValveUpdate = {
 
 /** A report made this soon after the command may still show the old position. */
 const MOVE_MS = 60_000;
-/** The device reports every hour: with no report for this long the command counts as lost. */
+/** The device reports at least every hour: with no report for this long the command counts as lost. */
 const GIVE_UP_MS = 75 * 60_000;
 
 /**

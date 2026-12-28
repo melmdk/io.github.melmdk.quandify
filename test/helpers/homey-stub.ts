@@ -19,6 +19,7 @@ export class Env {
   commands: Array<[string, any]> = [];
   appSettings: Record<string, any> = {};
   timers: Array<{ run: () => void, ms: number }> = [];
+  intervals: Array<() => void> = [];
   logged: string[] = [];
   client: any = {
     command: async (_id: string, command: string, body?: unknown) => {
@@ -51,6 +52,10 @@ export class Env {
     },
     setTimeout: (run: () => void, ms: number) => this.timers.push({ run, ms }),
     clearTimeout: () => undefined,
+    setInterval: (run: () => void) => this.intervals.push(run),
+    clearInterval: (id: number) => {
+      this.intervals.splice(id - 1, 1);
+    },
     flow: {
       getDeviceTriggerCard: (id: string) => ({
         trigger: async (_device: unknown, tokens: unknown) => {
