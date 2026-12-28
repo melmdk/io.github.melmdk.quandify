@@ -4,7 +4,7 @@ import Homey from 'homey';
 import type { Outage, QuandifyApp } from '../app';
 import { ApiError, AuthError } from './client';
 import {
-  litresToday, newReports, readingOf, testResult, valveOf,
+  litresToday, newReports, readingOf, shownTest, testResult, valveOf,
 } from './model';
 import {
   FIELDS, LimitError, toCommand, toHomey,
@@ -28,6 +28,8 @@ export class QuandifyDevice extends Homey.Device {
   private detailsAt = 0;
   private detailsOf: number | null = null;
   private limitsHeldUntil = 0;
+  /** Limits changed here that the cloud may not show yet. */
+  private limitsHeld: Settings = {};
 
   get cloudId(): string {
     return this.getData().id;
@@ -75,7 +77,7 @@ export class QuandifyDevice extends Homey.Device {
   /** Open or close the valve. Reports an error when the cloud does not take the command. */
   async setValve(open: boolean): Promise<void> {
     await this.send(open ? 'open-valve' : 'close-valve');
-    this.valve.command(open, Date.now());
+    this.valve.command(open, Date.now(), this.cloud ? valveOf(this.cloud) : undefined);
     await this.setStoreValue('valve', this.valve.pending);
     await this.setWarning(this.homey.__('valve.waiting')).catch(this.error);
     await this.show('quandify_valve', open);
@@ -96,14 +98,19 @@ export class QuandifyDevice extends Homey.Device {
       await this.explain(() => client.setWaterType(this.cloudId, newSettings.water_type));
     }
     if (this.kind !== 'secure') return;
+    if (Date.now() >= this.limitsHeldUntil) this.limitsHeld = {};
 
     const time = /^([01]?\d|2[0-3]):([0-5]\d)$/.exec(String(newSettings.pressure_time).trim());
     if (changedKeys.includes('pressure_time') && !time) throw new Error(this.homey.__('error.time'));
     const limits = changedKeys.filter((key) => FIELDS.some((field) => field.setting === key));
     if (limits.length) {
-      const changed = Object.fromEntries(limits.map((key) => [key, newSettings[key]]));
+      const changed = {
+        ...(Date.now() < this.limitsHeldUntil ? this.limitsHeld : {}),
+        ...Object.fromEntries(limits.map((key) => [key, newSettings[key]])),
+      };
       const present = await this.explain(() => client.getSettings(this.cloudId));
       await this.send('set-pressure-and-leak-thresholds', this.limitsCommand(present, changed));
+      this.limitsHeld = changed;
       this.limitsHeldUntil = Date.now() + LIMITS_HOLD_MS;
     }
     if (changedKeys.includes('pressure_time') && time) {
@@ -140,6 +147,7 @@ export class QuandifyDevice extends Homey.Device {
       await this.setWarning(this.homey.__('valve.failed')).catch(this.error);
       await this.trigger('valve_failed');
     } else if (value !== undefined && typeof before === 'boolean' && before !== value) {
+      await this.unsetWarning().catch(this.error); // of an earlier command
       await this.trigger(value ? 'valve_opened' : 'valve_closed'); // at the device, in the Quandify app or by itself
     }
   }
@@ -210,8 +218,12 @@ export class QuandifyDevice extends Homey.Device {
     const reports = await this.quandify.requireClient().getPressureTests(this.cloudId, 5);
     const lastId: string | null = this.getStoreValue('pressureTest') ?? null;
     const finished = reports.filter((report) => testResult(report.outcome) !== 'running');
-    if (finished.length === 0) return;
-    await this.show('quandify_pressure_test', testResult(finished[0].outcome));
+    if (finished.length === 0) {
+      if (lastId === null) await this.setStoreValue('pressureTest', 'none');
+      return;
+    }
+    const shown = shownTest(finished.map(({ outcome }) => outcome), this.getCapabilityValue('quandify_pressure_test'));
+    if (shown) await this.show('quandify_pressure_test', shown);
     if (finished[0].id === lastId) return;
     await this.setStoreValue('pressureTest', finished[0].id);
     if (lastId === null) return; // just added: old tests are not news

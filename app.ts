@@ -100,14 +100,20 @@ class QuandifyApp extends Homey.App {
     try {
       devices = await client.listDevices();
     } catch (error) {
-      if (client !== this.client) return; // a new login was entered meanwhile
+      if (client !== this.client) {
+        await this.readCloud(); // a new login was entered meanwhile
+        return;
+      }
       this.failures += 1;
       this.error(`Reading the devices failed (${this.failures}):`, error instanceof Error ? error.message : error);
       if (error instanceof AuthError) await this.tellOutage('login');
       else if (this.failures >= MAX_FAILURES) await this.tellOutage('cloud');
       return;
     }
-    if (client !== this.client) return;
+    if (client !== this.client) {
+      await this.readCloud();
+      return;
+    }
     this.failures = 0;
     this.latest.clear();
     for (const device of devices) {

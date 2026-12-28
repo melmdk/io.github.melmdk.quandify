@@ -47,6 +47,13 @@ test('a detector shows its own surroundings, not water', () => {
   assert.deepEqual(readingOf('detector', device), { measure_temperature: 3, measure_humidity: 61, measure_battery: 80 });
 });
 
+test('a detector that sends humidity in tenths', () => {
+  const at = (humidity: number) => readingOf('detector', make('cubicdetector', 1, { status: { humidity } })).measure_humidity;
+  assert.equal(at(431), 43.1);
+  assert.equal(at(100), 100);
+  assert.equal(at(1001), undefined);
+});
+
 test('the millivolt battery limit is for the CubicMeter only', () => {
   const at = (mv: number) => make('cubicmeter', 1, { status: { battery_recovered: mv } });
   assert.equal(readingOf('meter', at(3100)).alarm_battery, true);
@@ -62,7 +69,7 @@ test('an unclear leak state never clears an alarm', () => {
   const leak = (state: string | null) => leakOf(make('waterfuse', 4, { leak_status: { leak_state: state } }));
   assert.equal(leak('noLeak'), false);
   for (const state of ['pressure', 'small', 'medium', 'large', 'brandNew']) assert.equal(leak(state), true);
-  assert.equal(leak('forceOpen'), undefined);
+  assert.equal(leak('forceOpen'), false); // leak detection is paused: no alarm
   assert.equal(leak(null), undefined);
   assert.equal(leakOf(make('waterfuse', 4, { leak_status: null })), undefined);
   assert.equal(readingOf('secure', make('waterfuse', 4, { leak_status: { leak_state: 'brandNew' } })).quandify_leak, 'unknown');

@@ -3,6 +3,10 @@
     "en": "Acknowledge the alarm",
     "da": "Kvittér for alarmen"
   },
+  "hint": {
+    "en": "Not needed to open the valve. Also starts a leak detection that is under way over again.",
+    "da": "Ikke nødvendigt for at åbne ventilen. Nulstiller også en lækmåling, der er i gang."
+  },
   "args": [
     {
       "type": "device",

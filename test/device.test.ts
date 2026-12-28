@@ -166,3 +166,101 @@ test('wrong settings are refused before anything is sent', async () => {
   }), /error.limit/);
   assert.deepEqual(env.commands, []);
 });
+
+test('an old report that already shows the wanted position does not confirm a command', async () => {
+  await device.onCloud(secure());
+  await device.setValve(true); // the cloud says open, but the device may have closed since
+  await device.onCloud(secure());
+  assert.deepEqual(triggers(), []);
+  assert.equal(env.warning, 'valve.waiting');
+  await device.onCloud(secure({ last_status: now() + 5 }));
+  assert.deepEqual(triggers(), ['valve_opened']);
+  assert.equal(env.warning, '');
+});
+
+test('a changed position confirms, also when the report time does not follow', async () => {
+  await device.onCloud(secure());
+  await device.setValve(false);
+  await device.onCloud(secure({}, { valve_state: 'closed' }));
+  assert.deepEqual(triggers(), ['valve_closed']);
+});
+
+test('opening does not acknowledge the alarm: that would reset the leak detection', async () => {
+  await device.onCloud(secure({ leak_status: { leak_state: 'medium', acknowledged: false } }, { valve_state: 'closed' }));
+  await device.setValve(true);
+  assert.deepEqual(env.commands, [['open-valve', undefined]]);
+});
+
+test('a command without any answer goes back to the last known position', async (t) => {
+  await device.onCloud(secure());
+  await device.setValve(false);
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 76 * 60_000 });
+  await device.onCloud(secure({}, { valve_state: 'moving' }));
+  assert.equal(env.values.quandify_valve, true);
+  assert.deepEqual(triggers(), ['valve_failed']);
+});
+
+test('the warning goes away when the valve moves later after all', async () => {
+  await device.onCloud(secure());
+  await device.setValve(false);
+  await device.onCloud(secure({ last_status: now() + 300 }));
+  assert.equal(env.warning, 'valve.failed');
+  await device.onCloud(secure({ last_status: now() + 600 }, { valve_state: 'closed' }));
+  assert.equal(env.warning, '');
+});
+
+test('a leak found by a pressure test stays until a test passes', async () => {
+  const report = (id: string, outcome: string) => ({ id, timestamp_start: 1, outcome });
+  let reports = [report('b', 'postponedFlow'), report('a', 'successYesLeak')];
+  env.client.getPressureTests = async () => reports;
+  await device.onCloud(secure());
+  assert.equal(env.values.quandify_pressure_test, 'leak');
+
+  reports = ['g', 'f', 'e', 'd', 'c'].map((id) => report(id, 'disruptedFlow')); // the leak is no longer in the list
+  await device.onCloud(secure({ last_status: 1798481755 }));
+  assert.equal(env.values.quandify_pressure_test, 'leak');
+
+  reports = [report('h', 'successNoLeak'), ...reports];
+  await device.onCloud(secure({ last_status: 1798485355 }));
+  assert.equal(env.values.quandify_pressure_test, 'ok');
+});
+
+test('the first pressure test of a new device is news', async () => {
+  let reports: object[] = [];
+  env.client.getPressureTests = async () => reports;
+  await device.onCloud(secure());
+  reports = [{ id: 'a', timestamp_start: 1, outcome: 'successYesLeak' }];
+  await device.onCloud(secure({ last_status: 1798481755 }));
+  assert.deepEqual(triggers(), ['pressure_test_done', 'pressure_test_leak']);
+});
+
+test('a second change of limits keeps the first one, which the cloud does not show yet', async () => {
+  await device.onCloud(secure());
+  env.client.getSettings = async () => secure().settings;
+  await device.onSettings({ newSettings: { ...env.settings, pressure_close: 2 }, changedKeys: ['pressure_close'] });
+  await device.onSettings({ newSettings: { ...env.settings, large_close: 60 }, changedKeys: ['large_close'] });
+  const body = env.commands[1][1];
+  assert.equal(body.pressureLeakValveCloseDelay, 7200);
+  assert.equal(body.largeLeakValveCloseDelay, 60);
+});
+
+test('a limit the cloud has taken over is not sent again later', async (t) => {
+  await device.onCloud(secure());
+  let present: any = secure().settings;
+  env.client.getSettings = async () => present;
+  await device.onSettings({ newSettings: { ...env.settings, large_close: 60 }, changedKeys: ['large_close'] });
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 91 * 60_000 });
+  await device.onSettings({ newSettings: { ...env.settings, pressure_time: '05:00' }, changedKeys: ['pressure_time'] });
+  present = structuredClone(present);
+  present.leak.flowRate.large.closeDelay = 120; // changed in the Quandify app
+  await device.onSettings({ newSettings: { ...env.settings, medium_close: 30 }, changedKeys: ['medium_close'] });
+  assert.equal(env.commands[2][1].largeLeakValveCloseDelay, 120);
+});
+
+test('without a new report a command is never confirmed', async (t) => {
+  await device.onCloud(secure());
+  await device.setValve(true);
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() + 76 * 60_000 });
+  await device.onCloud(secure());
+  assert.deepEqual(triggers(), ['valve_failed']);
+});

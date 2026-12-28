@@ -2,5 +2,9 @@
   "0.1.0": {
     "en": "First version: CubicSecure with valve control, Water Grip, CubicMeter and CubicDetector.",
     "da": "Første version: CubicSecure med styring af ventilen, Water Grip, CubicMeter og CubicDetector."
+  },
+  "0.1.1": {
+    "en": "More reliable valve confirmation, pressure test results and leak limits.",
+    "da": "Mere pålidelig bekræftelse af ventilen, resultater af trykprøvning og lækagegrænser."
   }
 }

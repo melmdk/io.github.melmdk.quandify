@@ -59,8 +59,8 @@
         {
           "id": "forceOpen",
           "title": {
-            "en": "Valve held open",
-            "da": "Ventil holdt åben"
+            "en": "Leak detection paused",
+            "da": "Lækovervågning på pause"
           }
         },
         {

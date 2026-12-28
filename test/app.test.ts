@@ -71,3 +71,15 @@ test('logs what it does not know once, without values', async () => {
     'Unknown status fields (type newthing, hardware 4): secret',
   ]);
 });
+
+test('a new login during a poll is used at once', async () => {
+  const { app, seen } = create();
+  app.client = {
+    listDevices: async () => {
+      app.client = { listDevices: async () => [secure()] };
+      throw new AuthError('old login');
+    },
+  };
+  await app.poll();
+  assert.deepEqual(seen, ['data']);
+});

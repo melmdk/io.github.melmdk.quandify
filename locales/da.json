@@ -35,7 +35,7 @@
     "small": "Lille læk",
     "medium": "Mellemstor læk",
     "large": "Stor læk",
-    "forceOpen": "Ventil holdt åben",
+    "forceOpen": "Lækovervågning på pause",
     "unknown": "Ukendt"
   },
   "test": {

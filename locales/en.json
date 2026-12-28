@@ -35,7 +35,7 @@
     "small": "Small leak",
     "medium": "Medium leak",
     "large": "Large leak",
-    "forceOpen": "Valve held open",
+    "forceOpen": "Leak detection paused",
     "unknown": "Unknown"
   },
   "test": {
