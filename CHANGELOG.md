@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.4] - 2026-12-28
+
+### Changed
+- New description for the Homey App Store.
+
 ## [0.1.3] - 2026-12-28
 
 ### Changed

@@ -1,6 +1,6 @@
 {
   "id": "io.github.melmdk.quandify",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "compatibility": ">=12.4.0",
   "sdk": 3,
   "platforms": [
@@ -12,8 +12,8 @@
     "da": "Quandify vand"
   },
   "description": {
-    "en": "Unofficial app for Quandify water meters, leak detectors and shut-off valves",
-    "da": "Uofficiel app til vandmålere, læksensorer og afspærringsventiler fra Quandify"
+    "en": "Know your water, and stop a leak before it spreads",
+    "da": "Hold øje med vandet, og stop en læk, før den breder sig"
   },
   "category": [
     "appliances",

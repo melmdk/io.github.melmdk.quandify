@@ -14,5 +14,9 @@
   "0.1.3": {
     "en": "New values from the CubicSecure come at whole times: 00, 05, 10 and so on.",
     "da": "Nye værdier fra CubicSecure kommer på hele tidspunkter: 00, 05, 10 og så videre."
+  },
+  "0.1.4": {
+    "en": "New description for the Homey App Store.",
+    "da": "Ny beskrivelse til Homey App Store."
   }
 }
