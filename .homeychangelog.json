@@ -18,5 +18,9 @@
   "0.1.4": {
     "en": "New description for the Homey App Store.",
     "da": "Ny beskrivelse til Homey App Store."
+  },
+  "0.1.5": {
+    "en": "New front picture and app icon. The texts now say clearly that this is an unofficial community app.",
+    "da": "Nyt forsidebillede og app-ikon. Teksterne siger nu tydeligt, at det er en uofficiel community-app."
   }
 }

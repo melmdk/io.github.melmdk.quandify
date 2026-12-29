@@ -1,7 +1,9 @@
 # Quandify Water for Homey
 
+> **Unofficial community app.** Not made, supported or endorsed by Quandify.
+> Names and logos belong to their owners and are used only to show what the app works with.
+
 Unofficial [Homey](https://homey.app) app for Quandify water devices, using the [Quandify API](https://api.quandify.com/docs).
-It is not made or supported by Quandify.
 
 | Device | In Homey |
 |---|---|
@@ -48,3 +50,8 @@ stored in the app's settings on your Homey and sent to Quandify only.
 
 GPL-3.0. The drawings are made for this app. Quandify, CubicSecure, CubicMeter, CubicDetector and Water Grip are names
 of Quandify AB.
+
+## Pictures
+
+Front picture: [Pexels](https://www.pexels.com/photo/stainless-faucet-861414/), used under the [Pexels License](https://www.pexels.com/license/).
+The device pictures are our own drawings.
